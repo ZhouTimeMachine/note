@@ -1,0 +1,24 @@
+.tikz-automata path[stroke="#000"],
+.tikz-automata g[stroke="#000"] {
+  stroke: var(--md-default-fg-color);
+}
+
+.tikz-automata path[stroke="#fff"],
+.tikz-automata g[stroke="#fff"] {
+  stroke: var(--md-default-bg-color);
+}
+
+.tikz-automata path[fill="#000"],
+.tikz-automata g[fill="#000"] {
+  fill: var(--md-default-fg-color);
+}
+
+.tikz-automata path[fill="#fff"],
+.tikz-automata g[fill="#fff"] {
+  fill: var(--md-default-bg-color);
+}
+
+.tikz-automata path:not([fill]),
+.tikz-automata use:not([fill]) {
+  fill: var(--md-default-fg-color);
+}
