@@ -1,8 +1,6 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Turing Machine
 
-!!! info "Part of note taken on ZJU *Introductiion to Theoretical Computer Science*, 2022 Fall & Winter"
+!!! info "Part of note taken on ZJU *Introduction to Theoretical Computer Science*, 2022 Fall & Winter"
 
 ## The Definition of a Turing Machine
 
@@ -136,7 +134,7 @@ $$
 
 !!! question "画出擦除右侧第一段连续的 $a$ 的图灵机"
     
-??? general "Answer"
+??? answer "Answer"
     \automata[->,>={Stealth[round]},auto,node distance=4em,on grid,semithick,inner sep=2pt,bend angle=50,initial text=,every state/.style={draw=none,minimum size=0pt,inner sep=1pt}]
         \node[initial,state]     (q_0)  {$R$};
         \node[state] at (2, 0)   (q_1)  {$\sqcup$};
@@ -180,7 +178,7 @@ $$
 
     思路：每次从左到右依次删去一组 $a, b, c$，然后分别改为 $x, y, z$ 作为删除的标记。注意 $\sqcup$ 表示字符串的结束。
 
-??? general "Answer"
+??? answer "Answer"
     \automata[->,>={Stealth[round]},auto,node distance=5em,on grid,semithick,inner sep=2pt,bend angle=50,initial text=,every state/.style={draw=none,minimum size=0pt,inner sep=1pt}]
         \node[initial,state]    (q_0)                   {$R$};
         \node[state]            (q_1) [right=of q_0]    {$xR$};
@@ -241,7 +239,7 @@ $$
 !!! question "Example"
     设计图灵机计算后继函数 (successor function): $\operatorname{suc}(n)=n+1$
 
-??? general "Answer"
+??? answer "Answer"
     $$
         \triangleright \underline{\sqcup} n \sqcup 
         \quad \to \quad
@@ -327,9 +325,7 @@ $k$ 带图灵机 ($k$-tape TM) 关键的是 $\:\delta$: $(K-H)\times \Sigma^k\to
 
 2-tape 拷贝机画起来会比较自然。
 
-<div style="text-align:center;">
-    <img src="../../imgs/toc/4.4.png" alt="4.4" style="zoom:50%;" />
-</div>
+![4.4](../imgs/toc/4.4.png){ width="331" loading=lazy }
 
 - 1 带到 2 带同位置拷贝 $w$
 - 2 带移动读写头到最左 $\sqcup$
@@ -362,9 +358,7 @@ $k$ 带图灵机 ($k$-tape TM) 关键的是 $\:\delta$: $(K-H)\times \Sigma^k\to
 
 下图最后细节上可能不太对，但是整体思路是对的。
 
-<div style="text-align:center;">
-    <img src="../../imgs/toc/4.5.png" alt="4.5" style="zoom:50%;" />
-</div>
+![4.5](../imgs/toc/4.5.png){ width="402" loading=lazy }
 
 ### $k$-tape TM/Standard TM Equivalence
 
@@ -378,9 +372,7 @@ $k$-tape TM $M=(K, \Sigma, \delta, s, H)$, $\exists$ STM $M'=(K', \Sigma', \delt
 
 $\Sigma'=\Sigma\cup (\Sigma\times\{0, 1\})^k$，左端标记和空格依然存在，中间都是 $2k$ 元组。
 
-<div style="text-align:center;">
-    <img src="../../imgs/toc/4.6.png" alt="4.6" style="zoom:50%;" />
-</div>
+![4.6](../imgs/toc/4.6.png){ width="523" loading=lazy }
 
 2-tape TM $\to$ STM
 
@@ -455,7 +447,7 @@ NTM 可以随机选择 $p, q$ 尝试 $p, q$ 相乘是否等于该合数，如果
 !!! abstract "Theorem"
     如果 NTM $M$ 半判定/判定一个语言，或能计算一个函数，那么存在一个 STM $M'$ 也半判定/判定同一语言，也能计算同一函数。
 
-??? general "Proof"
+??? proof "Proof"
     下面以半判定为例进行证明。注意到 $\Delta\in ((K-H)\times \Sigma)\times(K\times (\Sigma\cup \{\leftarrow, \rightarrow\}))$，因此给定当前的状态和读到的字符，次态和操作的不同分支最多只有 $|K|\cdot(|\Sigma|+2)$ 种。
 
     因此可以按照层序遍历整个 NTM 可能产生的计算树，按照字典序遍历同样计算步数能够达到的格局，观察是否能够停机，来实现半判定的效果。
@@ -466,15 +458,11 @@ NTM 可以随机选择 $p, q$ 尝试 $p, q$ 相乘是否等于该合数，如果
 
     接下来构建 3-tape TM $M'$（由于 3-tape TM 和 STM 等价，所以直接构造 3-tape TM）。1 带放置 $M$ 的最初输入，整个模拟过程中保持不变。2 带是模拟带，3 带是分支选择带，2、3 带相当于 $M_d$。
 
-    <div style="text-align:center;">
-        <img src="../../imgs/toc/4.7.png" alt="4.7" style="zoom:40%;" />
-    </div>
+    ![4.7](../imgs/toc/4.7.png){ width="279" loading=lazy }
 
     $M'$ 按照字典序更改 3 带，尝试 1 步计算到 $n$ 步计算的所有 $M_d$，从而层序遍历 $M$ 的计算树。每个 $M_d$ 模拟完毕停机时，擦除 2 带，拷贝 1 带到 2 带，然后更改 3 带以准备下一个 $M_d$ 的模拟。
 
-    <div style="text-align:center;">
-        <img src="../../imgs/toc/4.8.png" alt="4.8" style="zoom:60%;" />
-    </div>
+    ![4.8](../imgs/toc/4.8.png){ width="222" loading=lazy }
     
     如果 NTM $M$ 能停机，那么它一定在某个计算树 $n$ 步（取最小的 $n$）的分支停机，那么 $M'$ 模拟的某一个选择了 $n$ 个分支的 $M_d$ 也一定能够模拟进入停机状态，从而实现半判定。
 
@@ -493,9 +481,7 @@ NTM 可以随机选择 $p, q$ 尝试 $p, q$ 相乘是否等于该合数，如果
 !!! example "Example"
     以下给出的 $G=(V, \Sigma, R, S)$ 生成语言 $\{a^nb^nc^n: n\geqslant 1\}$
 
-    <div style="text-align:center;">
-        <img src="../../imgs/toc/4.9.png" alt="4.9" style="zoom:50%;" />
-    </div>
+    ![4.9](../imgs/toc/4.9.png){ width="522" loading=lazy }
 
     grammar for $\{a^nb^nc^n: n\geqslant 1\}$
 
@@ -504,7 +490,7 @@ NTM 可以随机选择 $p, q$ 尝试 $p, q$ 相乘是否等于该合数，如果
 !!! abstract "Theorem"
     $L$ 由文法 $G$ 生成 $\iff$ $L$ 递归可枚举
 
-??? general "Proof"
+??? proof "Proof"
     $\Rightarrow$: 构造 3-tape TM。1带输入 $w$，保持不变。2 带模拟 $G$ 从 $S$ 开始的推导。3 带包含的是状态转移的分支选择信息。
     
     每一步推导有 $|R|+1$ 种可能的状态转移，其中 $|R|$ 种都来自于 $R$，如果选择这 $R$ 种中的一种，就在 2 带中搜索可以应用该规则的地方，“非确定性”地应用该规则进行推导。
@@ -615,7 +601,7 @@ $$
     - $\exp (m, n)=m^n$
     
 
-??? general "Proof"
+??? proof "Proof"
     
     $$
     \begin{aligned}
@@ -638,7 +624,7 @@ $$
 !!! question "Example"
     证明 $m\sim n=\max\{m-n, 0\}$ 也是原始递归的。
 
-??? general "Proof"
+??? proof "Proof"
     定义原始递归的前驱函数 (predecessor function):
     
     $$
@@ -812,7 +798,7 @@ $$
 !!! abstract "Theorem"
     $f:\; \N^k\to \N$ 是 $\:\mu$-递归函数 $\iff f$ 是递归的(可被 TM 计算)
 
-??? general "Proof"
+??? proof "Proof"
     $\Rightarrow$: 三个基本函数都图灵可计算，合成相当于子程序调用，递归定义相当于递归调用，极小化也给出了方法（$\mu$-递归定义中可极小化的限定保证停机），因此整个 $\:\mu$-递归函数类都是图灵可计算的。（可以用随机存取图灵机证明）
 
     $\Leftarrow$: 首先想法是把 TM 每个格局编码为一个数字。不妨令 TM $M=(K, \Sigma, \delta, s, \{h\})$，其中 $K\cap \Sigma=\emptyset$。设 $b=|\Sigma|+|K|$，建立映射 $\mathbb{E}:\;\Sigma\cup K\to \{0, 1, \cdots, b-1\}$，有

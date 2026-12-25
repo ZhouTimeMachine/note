@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # v-prediction
 
 !!! warning "该页面还在建设中"
@@ -33,10 +31,8 @@ $$
 
 在论文的附录 D 中给出了这种角参数化的可视化效果：
 
-<div style="text-align:center;">
-    <img src="../../imgs/diffusion/v-prediction-visualization-light.png#only-light" alt="v-prediction-visualization-light" style="zoom:25%;" />
-    <img src="../../imgs/diffusion/v-prediction-visualization-dark.png#only-dark" alt="v-prediction-visualization-dark" style="zoom:25%;" />
-</div>
+![v-prediction-visualization-light](../imgs/diffusion/v-prediction-visualization-light.png#only-light){ width="285" loading=lazy }
+![v-prediction-visualization-dark](../imgs/diffusion/v-prediction-visualization-dark.png#only-dark){ width="285" loading=lazy }
 
 这里的 $z$ 指的就是 $x_t$，$x$ 就是 $x_0$，有
 

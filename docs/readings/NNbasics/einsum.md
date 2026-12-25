@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Einsum
 
 !!! info "Reference: [Einsum Is All You Need: NumPy, PyTorch and TensorFlow](https://www.youtube.com/watch?v=pkVwUVEHmfI)"

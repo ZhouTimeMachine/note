@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../../css/counter.css" />
-
 # ODE 一般理论：存在性定理
 
 ## Preliminaries
@@ -54,9 +52,7 @@ $$
 - $M$ 相对 $a, b$ 比较小：积分曲线更容易碰到左右边界，$h=a$
 - $M$ 相对 $a, b$ 比较大：积分曲线更容易碰到上下边界，$h<a$
 
-<div style="text-align:center;">
-    <img src="../../../imgs/ODE/picard.png" alt="picard" style="zoom:70%;" />
-</div>
+![picard](../../imgs/ODE/picard.png){ width="330" loading=lazy }
 
 ## Picard 定理的证明
 
@@ -84,7 +80,7 @@ $$
 !!! question "Picard 函数列的每一项是否良定义?"
     关键在于，$f(x, y)$ 定义于闭矩形域，需要验证 $y_{n-1}(t)$ 是否属于 $[y_0-b, y_0+b]$。
 
-??? general "Proof"
+??? proof "Proof"
     $y_0(x)=y_0$ 良定义。考虑 $y_1$
 
     $$
@@ -107,7 +103,7 @@ $$
 |y_n(x)-y_{n-1}(x)| \leqslant \frac{L^{n-1}M}{n!}|x-x_0|^n=\frac{M}{L}\frac{(L|x-x_0|)^n}{n!}
 $$
 
-??? general "Proof"
+??? proof "Proof"
     $$
     \begin{aligned}
         |y_n(x)-y_{n-1}(x)|
@@ -148,7 +144,7 @@ $$
 f(x,y_n(x))\rightrightarrows f(x,\varphi(x)),\quad x\in I
 $$
 
-??? general "Proof"
+??? proof "Proof"
     $\forall \varepsilon>0$, $\exists N(\varepsilon)$, 当 $n>N(\varepsilon)$ 时，$\forall x\in I$ 有
 
     $$

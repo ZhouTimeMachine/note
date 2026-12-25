@@ -1,8 +1,8 @@
 site_name: Jianjun Zhou's Notebook
-site_url: https://ZhouTimeMachine.github.io/note
+site_url: https://ZhouTimeMachine.github.io/note/
 repo_name: ZhouTimeMachine/note
 repo_url: https://github.com/ZhouTimeMachine/note/
-edit_uri: tree/master/docs
+# edit_uri: edit/main/docs
 site_description: Jianjun Zhou's Notebook
 copyright: Copyright &copy; 2023 <a href="https://github.com/ZhouTimeMachine" target="_blank" rel="noopener">ZhouTimeMachine</a>
 
@@ -93,7 +93,7 @@ nav:
       - Quaternion:
         - math/geometry/quaternion/index.md
         - Basics: math/geometry/quaternion/basics.md
-        - Quarternion: math/geometry/quaternion/quaternion.md
+        - Quaternion: math/geometry/quaternion/quaternion.md
         - Interpolation: math/geometry/quaternion/interpolation.md
   - Readings:
     - readings/index.md
@@ -121,8 +121,13 @@ theme:
   name: 'material'
   custom_dir: overrides
   language: 'en'
+  favicon: assets/favicon.svg
   icon: 
     logo: material/notebook-outline
+    admonition:
+      proof: material/sigma
+      answer: material/checkbox-marked-circle-outline
+      general: material/note-text-outline
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -142,6 +147,10 @@ theme:
     - navigation.tabs
     - navigation.indexes
     - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
   font: false
 
 markdown_extensions:
@@ -173,31 +182,34 @@ markdown_extensions:
   - pymdownx.snippets
   - pymdownx.magiclink
   - pymdownx.smartsymbols
-  - pymdownx.superfences
   - tables
-#   - toc:
-#       permalink: true
-#       toc_depth: 4
+  - toc:
+      permalink: true
+      toc_depth: 4
+  - attr_list
 #   - def_list
-#   - attr_list
 #   - sane_lists
 
 extra_css:
   - css/katex.min.css  # 0.16.25
-  - https://fonts.googleapis.com/css?family=Roboto:500,500i,600,600i&display=fallback
   - css/custom.css
   - css/svg_extra.css
 
 extra_javascript:
   - js/katex.min.js  # 0.16.25
   - js/katex.js
-  - js/heti.js
 
 plugins:
-  - search
+  - search:
+      lang:
+        - en
+      separator: '[\s\u200b\u3000\-、。，．？！；：（）()「」【】]+'
+      pipeline:
+        - stopWordFilter
   - heti:
       extra_skipped_class:
         - arithmatex
+        - headerlink
       disable_serve: false
 
 hooks:

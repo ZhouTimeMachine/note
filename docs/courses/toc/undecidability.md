@@ -1,8 +1,6 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Undecidability
 
-!!! info "Part of note taken on ZJU *Introductiion to Theoretical Computer Science*, 2022 Fall & Winter"
+!!! info "Part of note taken on ZJU *Introduction to Theoretical Computer Science*, 2022 Fall & Winter"
 
 ## The Church-Turing Thesis
 
@@ -44,9 +42,8 @@ $$
 
 
 $U$ 可以设计为一个 3-tape TM，如下：
-<div style="text-align:center;">
-    <img src="../../imgs/toc/5.1.png" alt="5.1" style="zoom:50%;" />
-</div>
+
+![5.1](../imgs/toc/5.1.png){ width="319" loading=lazy }
 
 可以看到，带1输入 “$M$” 和 “$w$” ，然后拷贝 “$M$” 到带2，带1的 “$w$” 左移以形成 STM 的标准起始格局。带3写上起始状态 “$s$”。模拟时，查询带2获得状态转移列表，在带1上模拟TM执行，在带3上实时更新状态。直到带3进入停机状态，整个模拟结束。
 
@@ -73,7 +70,7 @@ $U$ 可以设计为一个 3-tape TM，如下：
 !!! tip "Remark"
     $H$ 是停机问题的正式表述。由于通用图灵机半判定 $H$，所以 $H$ 是递归可枚举的。
 
-??? general "Proof"
+??? proof "Proof"
     令
     
     $$
@@ -126,7 +123,7 @@ $U$ 可以设计为一个 3-tape TM，如下：
 !!! abstract "Theorem"
     存在 $L_1$ 到 $L_2$ 的规约，则若 $L_2$ 递归，$L_1$ 也递归；若 $L_1$ 不递归，则 $L_2$ 也不递归。（把递归看作“解决”，可以认为 $L_1$ 的解决依赖于 $L_2$）
 
-??? general "Proof"
+??? proof "Proof"
     往证 $L_1$ 不递归 $\Rightarrow L_2$ 不递归。
     
     假设 $L_2$ 递归，则存在 TM $M_2$ 判定之。存在规约 $\tau$，设 TM $T$ 计算该规约，则 TM $TM_2$ 可以判定 $L_1$，与 $L_1$ 不可判定矛盾。
@@ -143,7 +140,7 @@ $U$ 可以设计为一个 3-tape TM，如下：
     
     除此之外，存在某台固定机器 $M_0$，对它来说下列问题不可判定：给定 $w$，$M_0$ 是否在 $w$ 上停机？
 
-??? general "Proof"
+??? proof "Proof"
     
     - 即停机问题
     - 吾有一机，名曰 $M_w$。输入为空，而行之始必写 $w$ 于带，遂仿 $M$ 之行。得之
@@ -174,7 +171,7 @@ $U$ 可以设计为一个 3-tape TM，如下：
 !!! abstract "Theorem"
     $L\:$ 递归 $\iff$ $L$ 和 $\overline{L}$ 都 r.e.
 
-??? general "Proof"
+??? proof "Proof"
     
     - $L$ 递归 $\Rightarrow$ $L$ r.e.
     - $L$ 递归 $\Rightarrow$ $\overline{L}$ 递归 $\Rightarrow$ $\overline{L}$ r.e.
@@ -195,7 +192,7 @@ $U$ 可以设计为一个 3-tape TM，如下：
 !!! abstract "Theorem"
     $L$ 递归可枚举 $\iff$ $L$ 图灵可枚举
 
-??? general "Proof"
+??? proof "Proof"
     $\Rightarrow$: $M$ 半判定 $L$，寻找 $M'$ 以枚举 $L$。字典序地输入所有字符串，考虑前 $n$ 个串，就对每个串执行 $n$ 步。$M'$ 本身没有输入，只是模拟 $M$ 运行，$M$ 的接受状态就是枚举的展示状态。
 
     $\Leftarrow$: $M$ 枚举 $L$，修改 $M$ 以半判定 $L$。开始枚举前，$M$ 保存输入给它的字符串。枚举过程中，每一次进入特殊状态 $q$，就把生成的串和保存的输入比对，如果输入属于语言，那么在枚举过程中总会比对匹配最后停机。
@@ -206,7 +203,7 @@ $U$ 可以设计为一个 3-tape TM，如下：
 !!! abstract "Theorem"
     $L$ 递归 $\iff$ $L$ 字典序图灵可枚举
 
-??? general "Proof"
+??? proof "Proof"
     $\Rightarrow$: 和前面不同的是，这里因为判定，所以一个个按字典序喂输入就行了。
 
     $\Leftarrow$: 枚举测试的时候，当 $L$ 枚举完或字典序在 $w$ 之后的字符串出现的时候就可终止。
@@ -214,7 +211,7 @@ $U$ 可以设计为一个 3-tape TM，如下：
 !!! abstract "Rice Theorem"
     设 $\mathscr{C}$ 是所有递归可枚举语言组成的类的非空真子集，那么下列问题不可判定：给定 TM $M$，是否 $L(M)\in \mathscr{C}$？
 
-??? general "Proof"
+??? proof "Proof"
     已经排除了 $\mathscr{C}$ 为空或者为全集的情况，因为这样的话就直接能判定了。
 
     证明方法略，大概就是很无耻地先运行 $M_e$ 再运行本职。

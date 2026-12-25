@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../../css/counter.css" />
-
 # Four Important Linear Partial Differential Equations
 
 !!! info "Part of note of *Partial Differential Equations*, Lawrence C. Evans"
@@ -28,7 +26,7 @@
 
 要解决 transport equation，首先要注意到它的一个重要性质：$u$ 在某个方向（直线）上保持为常数。可以证明，这个方向就是 $(b, 1)\in\mathbb{R}^{n+1}$。
 
-??? general "Proof"
+??? proof "Proof"
     令
     
     $$

@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../../css/counter.css" />
-
 # 常微分方程组
 
 !!! warning "该页面还在建设中"

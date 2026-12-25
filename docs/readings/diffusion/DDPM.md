@@ -1,22 +1,18 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Denoising Diffusion Probabilistic Models
 
 !!! info "References"
 	- [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) (Neural Information Processing Systems 2020, Poster)
 	- [What are Diffusion Models? | Lil'Log](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/)
-	- [Understanding Diffusion Models: A Unified Perspective](http://arxiv.org/abs/2208.11970)
+	- [Understanding Diffusion Models: A Unified Perspective](https://arxiv.org/abs/2208.11970)
 
 ??? note "Gossip"
 	于 2025.5.27 查看时，DDPM 原论文引用量已经达到 22000+；但在 2020 年其投稿会议时仅为 Poster，连 Oral 列表都没能进入——可以期待一下 DDPM 拿下时间检验奖。
 
 Diffusion 的关键就是两个步骤：**前向加噪 (Forward Diffusion Process)**和**反向去噪 (Reverse Diffusion Process)**
 
-<figure style="text-align:center;">
-    <img src="../../imgs/diffusion/ddpm-modeling.svg" alt="ddpm-modeling" style="zoom:67%;" />
-    <figcaption><small>
-        Modified from <a href="https://arxiv.org/abs/2006.11239">the original DDPM paper</a>
-    </small></figcaption>
+<figure markdown="span">
+  ![ddpm-modeling](../imgs/diffusion/ddpm-modeling.svg){ width="300" loading=lazy }
+  <figcaption markdown="span"><small>Modified from [the original DDPM paper](https://arxiv.org/abs/2006.11239)</small></figcaption>
 </figure>
 
 ## Forward Diffusion Process
@@ -60,7 +56,7 @@ $$
 
 > 我们将在符号上，使用 $\epsilon$ 表示 $x_0$ 到 $x_1$, $x_1$ 到 $x_2$, ... 的噪声，使用 $\varepsilon$ 表示从 $x_0$ 到 $x_t$ 的噪声
 
-??? general "推导：$x_T$ 趋向于服从标准正态分布"
+??? proof "推导：$x_T$ 趋向于服从标准正态分布"
 	$$
 	\begin{aligned}
 		x_t
@@ -144,7 +140,7 @@ $$
 \end{aligned}
 $$
 
-??? general "推导：$p(x_{t-1} \mid x_t, x_0)=\mathcal{N}(\tilde{\mu}_t, \tilde{\beta}_tI)$"
+??? proof "推导：$p(x_{t-1} \mid x_t, x_0)=\mathcal{N}(\tilde{\mu}_t, \tilde{\beta}_tI)$"
 	首先由 Bayes 公式有
 
 	$$
@@ -261,7 +257,7 @@ $$
 
 > $\mathbb{E}_{z\sim q(z \mid x)}$ 常简记为 $\mathbb{E}_{q(z\mid x)}$
 
-??? general "推导：Evidence Lower Bound (ELBO)"
+??? proof "推导：Evidence Lower Bound (ELBO)"
 	将数据 $x$ 编码为隐变量 $z$，从 $z$ 解码得到 $x$。有
 
 	$$
@@ -471,7 +467,7 @@ $$
 
 > 原论文中还要加上一个与 $\theta$ 无关的常数项 $C$，这是有意义的，当 $p_\theta(x_{t-1} \mid x_t)$ 的方差不严格等于 $\tilde{\beta}_tI$ 时就会存在，然而我们最关心的还是均值 $\mu_\theta(x_t, t)$
 
-??? general "两个 $d$ 元正态分布之间的 KL 散度"
+??? proof "两个 $d$ 元正态分布之间的 KL 散度"
 	设 $p_1$, $p_2$ 为两个 $d$ 元正态分布，均值分别为 $\mu_1, \mu_2$，协方差矩阵分别为 $\Sigma_1, \Sigma_2$，则有
 
 	$$
@@ -586,7 +582,5 @@ $$
 
 综合观之，有
 
-<div style="text-align:center;">
-    <img src="../../imgs/diffusion/ddpm-pseudo-code-light.png#only-light" alt="ddpm-pseudo-code-light" style="zoom:67%;" />
-	<img src="../../imgs/diffusion/ddpm-pseudo-code-dark.png#only-dark" alt="ddpm-pseudo-code-dark" style="zoom:67%;" />
-</div>
+![ddpm-pseudo-code-light](../imgs/diffusion/ddpm-pseudo-code-light.png#only-light){ width="1467" loading=lazy }
+![ddpm-pseudo-code-dark](../imgs/diffusion/ddpm-pseudo-code-dark.png#only-dark){ width="1467" loading=lazy }

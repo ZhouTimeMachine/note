@@ -1,12 +1,14 @@
+---
+nocounter: true
+---
+
 # Introduction
 
 !!! info "Lecture 1, 2024.9.10, [Link](https://www.math.pku.edu.cn/teachers/zhzhang/videos/09-10.mp4)"
 
 ## Overview
 
-<div style="text-align:center;">
-    <img src="../../imgs/prob/high-dim/overview.drawio.png" alt="overview" style="margin: 0 auto; zoom: 80%;"/>
-</div>
+![overview](../imgs/prob/high-dim/overview.drawio.png){ width="497" loading=lazy }
 
 在高维中，需要刻画两个重要问题：
 
@@ -64,7 +66,7 @@
     
     证明思路：考虑 $k$ 个随机点 $Z_1, \cdots, Z_k\in T$，通过对这个随机变量的构造，使其满足 $\mathbb{E}\|x - 1/k \sum Z_i\|_2^2 \leqslant 1/k$，则说明存在 $Z_1, \cdots, Z_k$ 的某组采样值 $x_1, \cdots, x_k$ 满足定理要求
 
-    ??? general "Proof"
+    ??? proof "Proof"
         根据 Caretheodory's Theorm，$\forall x\in \mathrm{conv}(T)$，$\exists y_1, \cdots, Y_{n+1}\in T$，$\lambda_1, \cdots, \lambda_{n+1}\geqslant 0$，$\sum_{i=1}^{n+1}\lambda_i=1$，s.t.
         
         $$

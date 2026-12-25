@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../../css/counter.css" />
-
 # Basics of Set Theory
 
 ## Common Symbols

@@ -1,3 +1,7 @@
+---
+nocounter: true
+---
+
 # Metrics
 
 !!! info "Some metrics used in papers"
@@ -72,7 +76,7 @@ $$
 $$
     \operatorname{SSIM}(x, y)=
     \frac{(2\mu_x\mu_y + c_1)(2\sigma_{xy} + c_2)}
-    {(\mu_x^2 + \mu_x^2 + c_1)(\sigma_x^2 + \sigma_y^2 + c_2)}
+    {(\mu_x^2 + \mu_y^2 + c_1)(\sigma_x^2 + \sigma_y^2 + c_2)}
 $$
 
 其中，
@@ -110,7 +114,7 @@ $$
 \end{aligned}
 $$
 
-这里，${\operatorname{MAX}}_{I}$ 是图像的最大可能像素值。当每个样本使用 8 位表示像素时，即 255。更一般地说，当使用线性 PCM 表示样本时，每个样本有 $B$ 位，${\operatorname{MAX}}_{I}$ 为 $2B-1$。针对浮点型数据，最大像素值为1。
+这里，${\operatorname{MAX}}_{I}$ 是图像的最大可能像素值。当每个样本使用 8 位表示像素时，即 255。更一般地说，当使用线性 PCM 表示样本时，每个样本有 $B$ 位，${\operatorname{MAX}}_{I}$ 为 $2^B-1$。针对浮点型数据，最大像素值为1。
 
 有三种方法来计算彩色 RGB 图像的 PSNR：
 

@@ -1,8 +1,6 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Sets, Relations and Languages
 
-!!! info "Part of note taken on ZJU *Introductiion to Theoretical Computer Science*, 2022 Fall & Winter"
+!!! info "Part of note taken on ZJU *Introduction to Theoretical Computer Science*, 2022 Fall & Winter"
 
 ## Sets
 
@@ -165,7 +163,7 @@ $$
 
 **hint**：利用 $L_1\subseteq L_2\Rightarrow L_1^*\subseteq L_2^*$
 
-??? general "Proof"
+??? proof "Proof"
 	$\{0, 1\}\subseteq L$，所以$\{0, 1\}^*\subseteq L^*$，但是根据$L$的定义又有$L\in \{0, 1\}^*\Rightarrow L^*\in\{0, 1\}^*$，则$L=\{0, 1\}^*$。
 
 !!! tip "Remark"
@@ -185,7 +183,7 @@ $$
 !!! question "支线任务"
 	证明 $2^{\Sigma^*}$ 不可数
 
-??? general "Proof"
+??? proof "Proof"
     $2^{\Sigma^*}$ 和 $2^{\mathbb{N}}$ 等势。即证 $2^{\mathbb{N}}$ 不可数。
 
     若 $2^{\mathbb{N}}$ 可数，那么 $\mathbb{N}$ 的所有子集可以被列为 $A_0, A_1, \cdots, A_n, \cdots$。构造 $A\subseteq \mathbb{N}$，对 $\forall i\in\mathbb{N}$ 满足

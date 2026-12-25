@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # 量子理论
 
 !!! info "Part of note taken on ZJU *Physics Ⅱ (H)*, 2021 Fall & Winter"

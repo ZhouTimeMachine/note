@@ -1,8 +1,6 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Denoising Diffusion Implicit Models
 
-!!! info "Main Reference: [Denoising Diffusion Implicit Models](http://arxiv.org/abs/2010.02502), ICLR 2021 Poster"
+!!! info "Main Reference: [Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502), ICLR 2021 Poster"
 
 ??? note "Gossip"
     正如 DDPM，DDIM 在投稿 ICLR 2021 时也仅仅是 Poster，2025.5.27 查阅时引用已经达到 8000+ 了。尽管 DDIM arxiv 的最初提交时间 (2020.10) 早于 SGM (2020.11)，但自 2021.11 开始便在 arxiv 上更新了和 ODE 相关联系的内容，因此这部分理论在投稿时应当是没有作为贡献的。
@@ -65,7 +63,7 @@ $$
     }_ {\text{random noise}}
 $$
 
-> 详见 [Denoising Diffusion Implicit Models](http://arxiv.org/abs/2010.02502) 的公式 (12)
+> 详见 [Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502) 的公式 (12)
 
 其中 $\sigma_t^2=\eta \tilde{\beta}_t$ 是去噪过程中的噪声方差，注意到有
 
@@ -110,7 +108,7 @@ $$
 
 ## DDIM Inversion
 
-[Diffusion Models Beat GANs on Image Synthesis](http://arxiv.org/abs/2105.05233) 最早给出了无条件扩散模型的 DDIM 反演 (inversion) 的方法。令上文中的 $\eta=1$，就有 DDIM 的确定去噪公式：
+[Diffusion Models Beat GANs on Image Synthesis](https://arxiv.org/abs/2105.05233) 最早给出了无条件扩散模型的 DDIM 反演 (inversion) 的方法。令上文中的 $\eta=1$，就有 DDIM 的确定去噪公式：
 
 $$
 x_{t-1} - x_t = \sqrt{\overline{\alpha}_{t-1}} \left[
@@ -119,7 +117,7 @@ x_{t-1} - x_t = \sqrt{\overline{\alpha}_{t-1}} \left[
 \right]
 $$
 
-??? general "Proof"
+??? proof "Proof"
     random noise 项归 0，而 direction pointing to $x_t$ 项变换如
 
     $$
@@ -136,7 +134,7 @@ $$
     - \sqrt{\frac{1}{\overline{\alpha}_ t}-1}\cdot \varepsilon_ {\theta}^{(t)}(x_t)\right]
     $$
 
-在 [Diffusion Models Beat GANs on Image Synthesis](http://arxiv.org/abs/2105.05233) 的附录 F 中，认为在小步长的前提下，可以用以下公式进行 DDIM 反演：
+在 [Diffusion Models Beat GANs on Image Synthesis](https://arxiv.org/abs/2105.05233) 的附录 F 中，认为在小步长的前提下，可以用以下公式进行 DDIM 反演：
 
 $$
 x_{t+1} - x_t = \sqrt{\overline{\alpha}_{t+1}} \left[
@@ -147,4 +145,4 @@ $$
 
 显然这样直接的反演会导致相当的误差，无法反演回到原图。
 
-> 在 2023 年我第一次写这篇笔记的时候，找到了一篇对 DDIM 反演进行了一定改进的参考工作 [Null-text Inversion for Editing Real Images using Guided Diffusion Models](http://arxiv.org/abs/2211.09794)
+> 在 2023 年我第一次写这篇笔记的时候，找到了一篇对 DDIM 反演进行了一定改进的参考工作 [Null-text Inversion for Editing Real Images using Guided Diffusion Models](https://arxiv.org/abs/2211.09794)

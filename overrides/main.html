@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page %}
+    {% set meta = page.meta or {} %}
+    {% set enable_counter = (
+      (meta.counter | string | lower in ['true', 'yes', '1'])
+      if 'counter' in meta else (
+        (meta.nocounter | string | lower not in ['true', 'yes', '1'])
+        if 'nocounter' in meta else (not page.is_index)
+      )
+    ) %}
+    {% if enable_counter %}
+      <link rel="stylesheet" href="{{ 'css/counter.css' | url }}">
+    {% endif %}
+  {% endif %}
+{% endblock %}
+
+{% block config %}
+  {{ super() }}
+  <script>
+    (function () {
+      var el = document.getElementById("__config");
+      if (!el) return;
+      try {
+        var cfg = JSON.parse(el.textContent);
+        if (cfg && cfg.search) {
+          var origUrl = new URL(cfg.search, document.baseURI).href;
+          var wrapperUrl = new URL("{{ 'js/search-worker.js' | url }}", document.baseURI).href;
+          cfg.search = wrapperUrl + "?orig=" + encodeURIComponent(origUrl);
+          el.textContent = JSON.stringify(cfg);
+        }
+      } catch (e) {
+        // Fallback silently to default Material search worker
+      }
+    })();
+  </script>
+{% endblock %}

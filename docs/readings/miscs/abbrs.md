@@ -1,3 +1,7 @@
+---
+nocounter: true
+---
+
 # Abbreviations in papers
 
 <div class="center" markdown="1">

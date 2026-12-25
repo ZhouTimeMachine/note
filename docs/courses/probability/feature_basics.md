@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # 数据特征基础
 
 !!! info "Part of note taken on ZJU *Probability Theory (H)*, 2021 Fall & Winter"
@@ -31,7 +29,7 @@
 !!! question "习题"
     计算泊松分布 ($\xi\sim\mathcal{P}(\lambda)$) 的数学期望
 
-??? general "Answer"
+??? answer "Answer"
     $E\xi=\lambda$
 
 ### 连续型随机变量的数学期望
@@ -56,13 +54,13 @@
 !!! question "习题"
     计算指数分布 ($\xi\sim\exp(\lambda)$) 的数学期望
 
-??? general "Answer"
+??? answer "Answer"
     $E\xi=\frac 1\lambda$
 
 !!! question "习题"
     计算正态分布($\xi\sim N(a,\sigma^2)$)的数学期望
 
-??? general "Answer"
+??? answer "Answer"
     $E\xi=a$，过程可见[正态分布](normal_distr.md)
 
 ### 一般随机变量的数学期望
@@ -142,7 +140,7 @@
 
 读者可以自证。在这里象征性地证明一下最常用的性质 2：
 
-??? general "性质 2 的证明"
+??? proof "性质 2 的证明"
     $$
     \begin{aligned}
     E\left(\sum_{i=1}^{n} c_{i} \xi_{i}+b\right)
@@ -179,7 +177,7 @@
 
 首先根据内积的公理化定义验证它是内积。
 
-??? general "Proof: $(\alpha, \beta)=E\alpha\beta$ 是一个内积"
+??? proof "Proof: $(\alpha, \beta)=E\alpha\beta$ 是一个内积"
     $\forall \alpha,\beta,\gamma\in V, \forall \lambda\in \mathbb{R}$
 
     (1) 正定性：$E\alpha^2\geqslant 0$，当且仅当 $\alpha$ 服从 $P(\alpha=0)=1$ 的退化分布时（定义这种随机变量为这个线性空间的零元），有 $E\alpha^2= 0$
@@ -241,7 +239,7 @@ $$
 
 在连续型/离散型随机变量的情况下，可以如下做一个简单的推导。
 
-??? general "连续型/离散型随机变量下全期望公式的证明"
+??? proof "连续型/离散型随机变量下全期望公式的证明"
     在连续型随机变量的情况下，
 
     $$
@@ -311,7 +309,7 @@ $$
     Var\xi=E\xi^2-(E\xi)^2
     $$
 
-??? general "Proof"
+??? proof "Proof"
     $$
     \begin{aligned}
     E(\xi-E\xi)^2&=E(\xi^2-2\xi E\xi+(E\xi)^2)\\
@@ -329,7 +327,7 @@ $$
     P(|\xi-E \xi| \geq \varepsilon) \leq \frac{Var\xi}{\varepsilon^{2}}
     $$
 
-??? general "Proof" 
+??? proof "Proof" 
     设 $\xi$ 的分布函数为 $F(x)$, 则
 
     $$
@@ -348,7 +346,7 @@ $$
 !!! abstract "方差性质 1"
     $Var\xi=0$ 的充要条件是 $P(\xi=c)=1$, 其中 $c$ 是常数.
 
-??? general "Proof"
+??? proof "Proof"
     显然条件充分。反之，如果 $Var\xi=0$, 记 $E \xi=c$, 由切贝雪夫不等式
 
     $$
@@ -371,7 +369,7 @@ $$
     Var(c \xi+b)=c^{2}Var\xi
     $$
 
-??? general "Proof"
+??? proof "Proof"
     $$
     \begin{aligned}
         Var(c \xi+b) &=E(c \xi+b-E(c \xi+b))^{2} \\
@@ -383,7 +381,7 @@ $$
 !!! abstract "方差性质 3"
     若 $c \neq E \xi$, 则 $Var\xi<E(\xi-c)^{2}$.
 
-??? general "Proof"
+??? proof "Proof"
 
     $$
     Var\xi=E \xi^{2}-(E \xi)^{2}
@@ -414,7 +412,7 @@ $$
     Var\left(\sum_{i=1}^{n} \xi_{i}\right)=\sum_{i=1}^{n} Var \xi_{i}
     $$
 
-??? general "Proof"
+??? proof "Proof"
     $$
     \begin{aligned}
     Var\left(\sum_{i=1}^{n} \xi_{i}\right) &=E\left(\sum_{i=1}^{n} \xi_{i}-E \sum_{i=1}^{n} \xi_{i}\right)^{2}=E\left(\sum_{i=1}^{n}\left(\xi_{i}-E \xi\right)\right)^{2} \\
@@ -441,13 +439,13 @@ $$
 !!! tip "Tip"
     $\xi=\sum_{i=1}^n\xi_i,\xi_i$ 服从两点分布且相互独立
 
-??? general "Answer"
+??? answer "Answer"
     $Var\xi=npq$
 
 !!! question "习题"
     求一元正态分布($\xi\sim N(a,\sigma^2)$)的方差
 
-??? general "Answer"
+??? answer "Answer"
     $Var\xi=\sigma^2$，详细过程见[正态分布](normal_distr.md)
 
 ## 协方差及其性质
@@ -651,7 +649,7 @@ $$
 
     (4) $\operatorname{Var}(\xi+\eta)=\operatorname{Var} \xi+\operatorname{Var} \eta$.
 
-??? general "Proof"
+??? proof "Proof"
 
     显然 (1) 与 (2) 等价. 又由协方差的性质 1 得 (1) 与 (3) 等价。
 
@@ -660,7 +658,7 @@ $$
 !!! abstract "Pearson 相关系数性质 3"
     若 $\xi$ 与 $\eta$ 独立，且它们的方差有限，则 $\xi$ 与 $\eta$ 不相关。
 
-??? general "Proof"
+??? proof "Proof"
     显然，由 $\xi$ 与 $\eta$ 独立知 (3) 成立，从而 $\xi$ 与 $\eta$ 不相关。但其逆不真。
 
 !!! example "不相关但是不独立的例子"

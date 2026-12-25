@@ -1,9 +1,7 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Mean Flow
 
 !!! info "References"
-    [Mean Flows for One-step Generative Modeling](http://arxiv.org/abs/2505.13447)
+    [Mean Flows for One-step Generative Modeling](https://arxiv.org/abs/2505.13447)
 
 ## Main Idea
 
@@ -25,24 +23,20 @@ $$
     u(z_t, r, t) = \frac{1}{t - r} \int_r^t v(z_{\tau}, \tau) \, \mathrm{d}\tau
 $$
 
-<figure style="text-align:center;">
-    <img src="../../imgs/diffusion/mean-flow-overview-light.png#only-light" alt="mean-flow-overview-light" style="zoom:40%;" />
-    <img src="../../imgs/diffusion/mean-flow-overview-dark.png#only-dark" alt="mean-flow-overview-dark" style="zoom:40%;" />
-    <figcaption><small>
-        Illustration of Mean Flow. Average velocity u is an integration of the instantaneous velocity v over time. In fact, u is the direction straight from source to target.
-    </small></figcaption>
+<figure markdown="span">
+  ![mean-flow-overview-light](../imgs/diffusion/mean-flow-overview-light.png#only-light){ width="480" loading=lazy }
+  ![mean-flow-overview-dark](../imgs/diffusion/mean-flow-overview-dark.png#only-dark){ width="480" loading=lazy }
+  <figcaption><small>Illustration of Mean Flow. Average velocity u is an integration of the instantaneous velocity v over time. In fact, u is the direction straight from source to target.</small></figcaption>
 </figure>
 
 ## MeanFlow Properties
 
-<figure style="text-align:center;">
-    <img src="../../imgs/diffusion/mean-flow-mean-with-t-light.png#only-light" alt="mean-flow-mean-with-t-light" style="zoom:50%;" />
-    <img src="../../imgs/diffusion/mean-flow-mean-with-t-dark.png#only-dark" alt="mean-flow-mean-with-t-dark" style="zoom:50%;" />
-</figure>
+![mean-flow-mean-with-t-light](../imgs/diffusion/mean-flow-mean-with-t-light.png#only-light){ width="1334" loading=lazy }
+![mean-flow-mean-with-t-dark](../imgs/diffusion/mean-flow-mean-with-t-dark.png#only-dark){ width="1334" loading=lazy }
 
 ### Consistency
 
-[Consistency Model](http://arxiv.org/abs/2303.01469) 在概率流 ODE 的轨迹解 $\{x_t\}_{t\in[0, 1]}$ 上定义了一致性函数 (consistency function) $f(x_t, t)$，要求其具有自一致性 (self-consistency) 的条件：
+[Consistency Model](https://arxiv.org/abs/2303.01469) 在概率流 ODE 的轨迹解 $\{x_t\}_{t\in[0, 1]}$ 上定义了一致性函数 (consistency function) $f(x_t, t)$，要求其具有自一致性 (self-consistency) 的条件：
 
 $$
 f(x_t, t) = f(x_{t'}, t'), \quad \forall\, t, t' \in [0, 1]
@@ -50,13 +44,10 @@ $$
 
 Consistency Model 中所建模的 $f_{\theta}(x_t, t)$ 要求有 $f_{\theta}(x_t, t)\equiv x_0$。
 
-<figure style="text-align:center;">
-    <img src="../../imgs/diffusion/mean-flow-consistency-model-light.png#only-light" alt="mean-flow-consistency-model-light" style="zoom:20%;" />
-    <img src="../../imgs/diffusion/mean-flow-consistency-model-dark.png#only-dark" alt="mean-flow-consistency-model-dark" style="zoom:20%;" />
-    <figcaption><small>
-        Illustration of Consistency Model.
-        <a href="http://arxiv.org/abs/2303.01469">Image Source</a>
-    </small></figcaption>
+<figure markdown="span">
+  ![mean-flow-consistency-model-light](../imgs/diffusion/mean-flow-consistency-model-light.webp#only-light){ width="393" loading=lazy }
+  ![mean-flow-consistency-model-dark](../imgs/diffusion/mean-flow-consistency-model-dark.webp#only-dark){ width="393" loading=lazy }
+  <figcaption markdown="span"><small>Illustration of Consistency Model. [Image Source](https://arxiv.org/abs/2303.01469)</small></figcaption>
 </figure>
 
 我们会发现，建模的平均速度 $u(z_t, r, t)$ 也具有很相似的一致性性质，即

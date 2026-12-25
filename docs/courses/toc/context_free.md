@@ -1,8 +1,6 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Context-Free Language
 
-!!! info "Part of note taken on ZJU *Introductiion to Theoretical Computer Science*, 2022 Fall & Winter"
+!!! info "Part of note taken on ZJU *Introduction to Theoretical Computer Science*, 2022 Fall & Winter"
 
 ## Context-Free Grammars
 
@@ -43,7 +41,7 @@
     - $R=\{S\to e, S\to SS, S\to aSb,S\to bSa\}$，有$L(G)=\{w\in\{a, b\}^*:\; w$中$a$, $b$等量\}
     - 电脑程序语言很多可以用CFG生成
 
-??? general "Proof"
+??? proof "Proof"
     只对 3 进行证明。$w\in L(G)\Rightarrow w\in L$ 是简单的，从 $R$ 可以看出每一步生成的 $a, b$ 等量。也可以选用数学归纳，归纳时只需要第一步自己走就行。
 
     $w\in L \Rightarrow w\in L(G)$ 还是归纳比较方便。
@@ -67,7 +65,7 @@
 - 根据 3.5 的方法，可以通过基本正则语言是 CFL 的，以及 CFL 在并、连接、Kleene Star 下封闭得到
 - 下面给出一种直接根据 DFA 生成对应的 CFG 的方法。
 
-??? general "Proof"
+??? proof "Proof"
 	简单地，就是(当前状态) $\to$ (输入字符)(下一状态)，把输入字符一个个搬到左边。正式写出来就是CFG $G=(V, \Sigma, R, S)$
 	
 	$$
@@ -123,20 +121,19 @@ $$
     2. $L=\{ww^R:\; w\in\{a, b\}^*\}$
     3. $L=\{w\in\{a, b\}^*:\; w$ 中 $a, b$ 等量\}
 
-??? general "Proof"
+??? proof "Proof"
     1. 如下图
-	<div style="text-align:center;">
-		<img src="../../imgs/toc/3.1.jpg" alt="3.1" style="zoom:15%;" />
-	</div>
+
+        ![3.1](../imgs/toc/3.1.jpg){ width="299" loading=lazy }
     2. 将上题 $\Sigma$ 中 $c$ 删去，$\Delta$ 中第三条改为 $((s, e, e), (f, e))$ 即可
     3. 利用下一节的 CFG $\to$ PDA 的方法，可以这么构造
-    <div style="text-align:center;">
-		<img src="../../imgs/toc/3.2.jpg" alt="3.2" style="zoom:15%;" />
-	</div>
+
+        ![3.2](../imgs/toc/3.2.jpg){ width="374" loading=lazy }
+
     然而直接构造可以这样
-	<div style="text-align:center;">
-		<img src="../../imgs/toc/3.3.jpg" alt="3.3" style="zoom:15%;" />
-	</div>
+
+    ![3.3](../imgs/toc/3.3.jpg){ width="364" loading=lazy }
+
     这里的 $c$ 充当**栈底符**的作用，即说明已经读到了栈底。由于读到 $e$ 并不能说明已经到栈底了（即使栈里还有很多也可以读 $e$），所以这个栈底符是必要的。
     
     整体逻辑很清晰：第一步放入栈底符，然后不断读，过量的存入栈，读入和栈顶(非 $c$)不同的可以相消。这样，$c$ 上方就只能都是 $a$ 或都是 $b$。直到 $c$ 出现在栈顶时就可以进入终结状态，当然也可以继续读输入。
@@ -168,7 +165,7 @@ $$
     给定 $abbcbba$，写出推导过程和计算过程中格局的变化。
 
 CFG $\to$ PDA 的本质就是模拟最左推导。下面给出 $L(G)=L(M)$ 的证明：
-??? general "Proof"
+??? proof "Proof"
     给出一个 claim：$\forall w\in\Sigma^*$, $\alpha\in (V-\Sigma)V^*\cup\{e\}$, 
     
 	$$
@@ -209,9 +206,8 @@ CFG $\to$ PDA 的本质就是模拟最左推导。下面给出 $L(G)=L(M)$ 的�
 	$y$ 的消除利用了所构造的 $M$ 的第三阶段规则，故完成了正推。
 	
 	(2) 反推基于第二阶段 PDA 转移的次数进行数学归纳。
-	<div style="text-align:center;">
-		<img src="../../imgs/toc/3.4.jpg" alt="3.4" style="zoom:15%;" />
-	</div>
+
+    ![3.4](../imgs/toc/3.4.jpg){ width="467" loading=lazy }
 
 ### PDA $\to$ CFG
 
@@ -284,7 +280,7 @@ $$
 !!! abstract "CFL 运算封闭性"
     CFL 关于**并、连接、Kleene Star** 封闭。
 
-??? general "Proof"
+??? proof "Proof"
     设 CFG $G_1=(V_1, \Sigma_1, R_1, S_1), G_2=(V_2, \Sigma_2, R_2, S_2)$。调整编码保证 $(V_1-\Sigma_1)\cap (V_2-\Sigma_2)=\emptyset$，得到 $G=(V, \Sigma, R, S)$。具体构造方法类似正则表达式运算构造 FA，如下所示：
     
     - 并：$V=V_1 \cup V_2 \cup \{S\}$, $\Sigma=\Sigma_1 + \Sigma_2$
@@ -309,7 +305,7 @@ $$
 !!! abstract "Theorem"
     CFL 和正则语言的交还是 CFL。
 
-??? general "Proof"
+??? proof "Proof"
     并行模拟。PDA $M_1=(K_1, \Sigma, \Gamma_1, \Delta_1, s_1, F_1)$, DFA $M_2 = (K_2, \Sigma, \delta, s_2, F_2)$，构造 PDA $M=(K, \Sigma, \Gamma, \Delta, s, F)$:
     
 	$$
@@ -326,7 +322,7 @@ $$
 !!! question "Example"
     证明 $L=\{w\in\{a, b\}^*:\; w$ 中 $a, b$ 等量，且不含子串 $abaa$ 或 $babb$\} 是CFL。
 
-??? general "Proof"
+??? proof "Proof"
     设 $\Sigma=\{a, b\}$。
 	
 	$L_1=\{w\in\Sigma^*:\; w$ 中 $a, b$ 等量 \}是 CFL，
@@ -347,11 +343,10 @@ $$
 	    |vy|\geqslant 1, \text{且}\forall n\geqslant 0, uv^nxy^nz\in L(G)
 	$$
 
-??? general "Proof"
+??? proof "Proof"
     $|w|>\phi(G)^{|V-\Sigma|}$，根据Lemma可知语法树高度$>|V-\Sigma|$，所以存在一条至少长$|V-\Sigma|+1$的路径，上面有$|V-\Sigma|+2$个结点。这$|V-\Sigma|+2$个结点中，只有叶节点是终结符，根据鸽巢原理，剩下$|V-\Sigma|+1$个结点中至少两个结点相同。语法树分割如下：
-	<div style="text-align:center;">
-		<img src="../../imgs/toc/3.5.png" alt="3.5" style="zoom:50%;" />
-	</div>
+
+    ![3.5](../imgs/toc/3.5.png){ width="459" loading=lazy }
 
     显然可看出重复$v, y$依然属于 $L(G)$。如果预先要求语法树是生成$w$的叶子最少的语法树（因为叶子是$e$的话不影响结果），那么若$vy=e$，删去其相关部分之后依然能生成$w$，但是叶子更少，就不行了。由此就可以证明$|vy|\geqslant 1$。
 
@@ -359,9 +354,7 @@ $$
 !!! question "Example"
     证明 $L=\{a^nb^nc^n:\; n\geqslant 0\}$不是 CFL。
 
-<div style="text-align:center;">
-	<img src="../../imgs/toc/3.6.jpg" alt="3.6" style="zoom:15%;" />
-</div>
+![3.6](../imgs/toc/3.6.jpg){ width="452" loading=lazy }
 
 !!! question "Example"
     证明 $L=\{a^n:\; n\text{是质数}\}$ 不是CFL。
@@ -379,7 +372,7 @@ $$
 !!! abstract "Theorem"
     CFL 在**交**和**补**运算下不封闭。
 
-??? general "Proof"
+??? proof "Proof"
     $L_1=\{a^nb^n:\;n\geqslant 0\}c^*, L_2=a^*\{b^nc^n:\; n\geqslant 0\}$，则 $L_1\cap L_2$非 CFL。
 
     对于补，考虑 $L_1\cap L_2=\overline{\overline{L_1}\cup \overline{L_2}}$ 即可。
@@ -411,7 +404,7 @@ $$
     
     创建 $G^{\prime}$ 的时间复杂度是关于 $G$ 的 size 的多项式时间。
 
-??? general "Proof"
+??? proof "Proof"
     需要解决 $R$ 中以下三种规则：
     
     - 长规则: $A \rightarrow \alpha$, $|\alpha|>2$
@@ -440,9 +433,9 @@ $$
     ```
     
     其实算法和计算 NFA 转 DFA 的 $E(p)$ 是一样的。计算完 $\mathcal{E}$ 之后，对推导得到 $\mathcal{E}$ 中元素的规则需要进行替换，如下所示：
-    <div style="text-align:center;">
-    	<img src="../../imgs/toc/3.7.png" alt="3.7" style="zoom:50%;" />
-    </div>
+
+    ![3.7](../imgs/toc/3.7.png){ width="375" loading=lazy }
+
     最后除去这些 $e$-规则
     - 除去短规则同样也要考虑后果。考虑每个 $A\in V$ 能够推导出来的所有单字符集合 $\mathcal{D}(A)=\{B\in V:\; A\Rightarrow^* B\}$
     ```pseudocode title="计算 D(A)"
@@ -462,9 +455,7 @@ $$
 !!! question "Example"
     $R=\{S\to SS, S\to (S), S\to e\}$，转换对应的CFG为CNF。
 
-<div style="text-align:center;">
-	<img src="../../imgs/toc/3.8.jpg" alt="3.8" style="zoom:15%;" />
-</div>
+![3.8](../imgs/toc/3.8.jpg){ width="557" loading=lazy }
 
 最后给出动态规划算法。定义能够推导出 $x_i\cdots x_{i+s}$ 的字符集
 
@@ -491,8 +482,6 @@ when S in N[1, n], accept x
 !!! question "Example"
     继续上个example计算的CNF，判定是否有$(()(()))\in L(G)$?
 
-<div style="text-align:center;">
-	<img src="../../imgs/toc/3.9.png" alt="3.9" title="图片标题" style="zoom:50%;" />
-</div>
+![3.9](../imgs/toc/3.9.png "图片标题"){ width="281" loading=lazy }
 
 计算时从对角线开始，向左下角慢慢计算。根据最左下角的 $S$，判定属于。

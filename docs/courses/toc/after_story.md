@@ -1,6 +1,10 @@
+---
+nocounter: true
+---
+
 # After Story of TOC
 
-!!! info "Some useful things about TOC after I have completed ZJU *Introductiion to Theoretical Computer Science*, 2022 Fall & Winter"
+!!! info "Some useful things about TOC after I have completed ZJU *Introduction to Theoretical Computer Science*, 2022 Fall & Winter"
 
 ## Parikh's Theorem
 

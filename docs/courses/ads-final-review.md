@@ -1,3 +1,7 @@
+---
+nocounter: true
+---
+
 # ADS Final Review
 
 !!! info "My review note before final exam of ZJU *Advanced Data Structure and Algorithm*, 2022 Spring & Summer."
@@ -5,12 +9,10 @@
 ## Basics
 
 - binary tree
-  - perfect：完美二叉树，每一层都被完全填充<!--more-->
+  - perfect：完美二叉树，每一层都被完全填充
   - complete：完全二叉树，除最后一层外都是完全填充，最后一层左对齐
   - full：完满二叉树，每个结点要么两个子结点，要么没有子结点
-  - <div style="text-align:center;">
-      <img src="../imgs/ads/ads_review_binary_tree.png" alt="ads_review_binary_tree" style="zoom:67%;" />
-    </div>
+  - ![ads_review_binary_tree](imgs/ads/ads_review_binary_tree.png){ width="388" loading=lazy }
 
 ## Ch2. 红黑树、B+树
 
@@ -28,15 +30,11 @@
   - 兄黑远红化其黑，父兄换色兄旋升。（case 4）
   - 兄侄全黑则兄红，黑父不当则上传。（case 2）
 - B+：根2到M，非根$\lceil M/2\rceil$到M。
-- <div style="text-align:center;">
-    <img src="../imgs/ads/ads_review_RBTree_complexity.png" alt="ads_review_RBTree_complexity" style="zoom:67%;" />
-  </div>
+- ![ads_review_RBTree_complexity](imgs/ads/ads_review_RBTree_complexity.png){ width="369" loading=lazy }
 
 ## Ch4. 左倾堆和斜堆
 
-<div style="text-align:center;">
-  <img src="../imgs/ads/heaps.png" alt="heaps" />
-</div>
+![heaps](imgs/ads/heaps.png){ loading=lazy }
 
 - 左倾堆针对二叉堆的merge进行了改进。斜堆不需要维护npl，但是make-heap代价较大。二项堆看似没有改进，其实是斐波那契堆的铺垫，斐波那契堆成功将插入、merge都变成了o(1)。
 
@@ -53,13 +51,9 @@
 
 - 基本主定理
   - 比较$f(N)$与$N^{\log_ba}$，取较大的量级。同量级，则$O(N^{\log_ba}\log N)$
-- <div style="text-align:center;">
-    <img src="../imgs/ads/ads_review_master_theorem.png" alt="ads_review_master_theorem" style="zoom:67%;" />
-  </div>
+- ![ads_review_master_theorem](imgs/ads/ads_review_master_theorem.png){ width="576" loading=lazy }
 - 针对有log的N量级相同情况，有
-  - <div style="text-align:center;">
-      <img src="../imgs/ads/ads_review_master_theorem_log.png" alt="ads_review_master_theorem_log" style="zoom:67%;" />
-    </div>
+  - ![ads_review_master_theorem_log](imgs/ads/ads_review_master_theorem_log.png){ width="427" loading=lazy }
   - 需要关注的只是中间情况。
 
 ## Ch11. 近似算法

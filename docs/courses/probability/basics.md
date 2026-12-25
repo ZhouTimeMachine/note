@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # 概念与基础公式
 
 !!! info "Part of note taken on ZJU *Probability Theory (H)*, 2021 Fall & Winter"
@@ -109,7 +107,7 @@ $$
         P(B)=\sum_{i=1}^nP(A_i)P(B|A_i)
     $$
 
-??? general "Proof"
+??? proof "Proof"
 
     $$
     \begin{aligned}

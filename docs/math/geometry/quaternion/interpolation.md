@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../../css/counter.css" />
-
 # 四元数插值
 
 !!! info "notes of https://github.com/Krasjet/quaternion, chapter 4 & 5 & 6"
@@ -10,9 +8,7 @@
 
 > 事实上这样对应的插值就是球面线性插值（Slerp），Lerp、Nlerp 都是尝试对 Slerp 进行近似。
 
-<div style="text-align:center;">
-    <img src="../../../imgs/quaternion/interpolation-find-vt.svg" alt="interpolation-find-vt" style="width: 40%;">
-</div>
+![interpolation-find-vt](../../imgs/quaternion/interpolation-find-vt.svg){ style="width: 40%;" loading=lazy }
 
 ## 从四元数差分到 3D 向量旋转差分
 
@@ -34,9 +30,9 @@ $$
 - 从 $\mathbf{v}_0$ 到 $\mathbf{v}_1$，我们前面定义其绕 $\mathbf{u}_t$ 的旋转角为 $\varphi$，则 $\Delta q = [\cos\frac{\varphi}{2}, ...]$
 - 因此有 $\cos\frac{\varphi}{2} = \cos\theta$，考虑到 $\frac{\varphi}{2}, \theta\in [0, \pi]$，有 $\varphi = 2\theta$
 
-<div style="display: flex; justify-content: space-between;">
-    <img src="../../../imgs/quaternion/interpolation-quat-to-vec-rot-1.svg" alt="interpolation-quat-to-vec-rot-1" style="width: 48%;">
-    <img src="../../../imgs/quaternion/interpolation-quat-to-vec-rot-2.svg" alt="interpolation-quat-to-vec-rot-2" style="width: 48%;">
+<div style="display: flex; justify-content: space-between;" markdown="span">
+    ![interpolation-quat-to-vec-rot-1](../../imgs/quaternion/interpolation-quat-to-vec-rot-1.svg){ style="width: 48%;" loading=lazy }
+    ![interpolation-quat-to-vec-rot-2](../../imgs/quaternion/interpolation-quat-to-vec-rot-2.svg){ style="width: 48%;" loading=lazy }
 </div>
 
 因此，对于 $q_t$，我们会希望它旋转了 $t\varphi = 2t\theta$，对应的 $q_t$ 和 $q_0$ 的夹角为 $t\theta$。这样，我们可以初步得到 Slerp 的一个实践上不好用的公式：将四元数差分 $\Delta q$ 改成 $(\Delta q)^t$
@@ -61,9 +57,7 @@ $$
 
 如下图所示，$\mathbf{v}_0$、$\mathbf{v}_t$、$\mathbf{v}_1$ 的终点会位于一条直线上，$\mathbf{v}_t$ 构成 $\mathbf{v}_0$、$\mathbf{v}_1$ 的凸组合。
 
-<div style="text-align:center;">
-    <img src="../../../imgs/quaternion/interpolation-lerp.svg" alt="interpolation-lerp" style="width: 40%;">
-</div>
+![interpolation-lerp](../../imgs/quaternion/interpolation-lerp.svg){ style="width: 40%;" loading=lazy }
 
 直接迁移，我们能得到 Lerp 插值公式：
 
@@ -81,17 +75,13 @@ $$
 
 Nlerp 的问题是当需要插值的弧比较大时，$\mathbf{v}_t$ 的角速度会有明显的变化。如下图所示，$t=0$ 到 $t=0.25$ 的弧就比 $t=0.25$ 到 $t=0.5$ 的弧短很多。$0$ 到 $0.5$，角速度会逐渐增大；$0.5$ 到 $1$，角速度会逐渐减小。
 
-<div style="text-align:center;">
-    <img src="../../../imgs/quaternion/interpolation-Nlerp-problem.svg" alt="interpolation-Nlerp-problem" style="width: 40%;">
-</div>
+![interpolation-Nlerp-problem](../../imgs/quaternion/interpolation-Nlerp-problem.svg){ style="width: 40%;" loading=lazy }
 
 ## Slerp
 
 球面线性插值 (**S**pherical **L**inear Int**erp**olation, Slerp) 能够保证插值的四元数是单位四元数，且角速度是恒定的。
 
-<div style="text-align:center;">
-    <img src="../../../imgs/quaternion/interpolation-Slerp.svg" alt="interpolation-Slerp" style="width: 40%;">
-</div>
+![interpolation-Slerp](../../imgs/quaternion/interpolation-Slerp.svg){ style="width: 40%;" loading=lazy }
 
 我们想要把 $\mathbf{v}_t$ 表示为 $\mathbf{v}_1$ 和 $\mathbf{v}_0$ 的线性组合，即
 
@@ -101,9 +91,7 @@ $$
 
 因此 $\mathbf{v}_t$, $\alpha \mathbf{v}_0$ 和 $\beta \mathbf{v}_1$ 构成一个三角形
 
-<div style="text-align:center;">
-    <img src="../../../imgs/quaternion/interpolation-Slerp-triangle.svg" alt="interpolation-Slerp-triangle" style="width: 50%;">
-</div>
+![interpolation-Slerp-triangle](../../imgs/quaternion/interpolation-Slerp-triangle.svg){ style="width: 50%;" loading=lazy }
 
 设 $\|\mathbf{v}_t\|= \|\mathbf{v}_1\| = \|\mathbf{v}_0\| = r$，根据正弦定理有
 
@@ -134,9 +122,7 @@ $$
 !!! warning "双倍覆盖带来的问题"
     插值时应当寻找弧面最短路径，由于双倍覆盖的存在，如果 $q_0$ 和 $q_1$ 成钝角，那么 $q_0$ 和 $q_1$ 的 等效四元数 $-q_1$ 成锐角，更符合弧面最短路径。
 
-    <div style="text-align:center;">
-        <img src="../../../imgs/quaternion/interpolation-Slerp-double-cover.svg" alt="interpolation-Slerp-double-cover" style="width: 40%;">
-    </div>
+    ![interpolation-Slerp-double-cover](../../imgs/quaternion/interpolation-Slerp-double-cover.svg){ style="width: 40%;" loading=lazy }
 
     因此，首先检查若 $q_0\cdot q_1 < 0$，则将 $q_1$ 取为 $-q_1$，再算夹角 $\theta$ 进行插值。
 

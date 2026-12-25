@@ -1,8 +1,6 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Finite Automata
 
-!!! info "Part of note taken on ZJU *Introductiion to Theoretical Computer Science*, 2022 Fall & Winter"
+!!! info "Part of note taken on ZJU *Introduction to Theoretical Computer Science*, 2022 Fall & Winter"
 
 ## Deterministic Finite Automata
 
@@ -90,7 +88,7 @@
 !!! tip "Remark"
     $E(q)$ 表示 NFA 从 $q$ 状态 $e$ 转移能到达的所有状态。
 
-??? general "Proof"
+??? proof "Proof"
     这样，令
 
     $$
@@ -211,7 +209,7 @@
 
 ### Closure Properties of Regular Languages
 
-!!! Abstract "正则语言运算封闭性"
+!!! abstract "正则语言运算封闭性"
     被 FA 接受的语言(后续将证明就是正则语言)在以下运算下是封闭 (closed) 的：
     
     1. Union
@@ -220,12 +218,11 @@
     4. Complementation
     5. Intersection
 
-??? general "Proof"
+??? proof "Proof"
     
     (1) 构造NFA如下
-    <div style="text-align:center;">
-    	<img src="../../imgs/toc/2.1.drawio.png" alt="2.1" style="zoom:60%;" />
-    </div>
+
+    ![2.1](../imgs/toc/2.1.drawio.png){ width="181" loading=lazy }
 
     事实上也可以认为是一种并行模拟，哪边走得通走哪边。
 
@@ -242,9 +239,8 @@
     注意 $K_1, K_2$ 各状态编码需要不同，以免 Union 时重复。
 
     (2) 构造 NFA 如下
-    <div style="text-align:center;">
-    	<img src="../../imgs/toc/2.2.drawio.png" alt="2.2" style="zoom:60%;" />
-    </div>
+
+    ![2.2](../imgs/toc/2.2.drawio.png){ width="217" loading=lazy }
 
     $M_1$ 的末态不再是末态，并 $e$ 转移到 $M_2$ 的初态。即
 
@@ -258,9 +254,8 @@
     $$
 
     (3) 构造 NFA 如下
-    <div style="text-align:center;">
-    	<img src="../../imgs/toc/2.3.drawio.png" alt="2.3" style="zoom:60%;" />
-    </div>
+
+    ![2.3](../imgs/toc/2.3.drawio.png){ width="211" loading=lazy }
 
     单独的 $s$ 是必要的，否则如果把 $s_1$ 简单地作为 $s$，并且为了包含空串把它变成末态之一的话，如果 $M_1$ 中有非末态的状态可以转移到 $s_1$，那么就寄了。
 
@@ -296,10 +291,10 @@
 
 #### Regular Languages and FA
 
-!!! Abstract "正则语言与 FA 的统一"
+!!! abstract "正则语言与 FA 的统一"
     $L$ 是正则语言 $\iff$ $L$ 被一个 FA 接受
 
-??? general "Proof"
+??? proof "Proof"
     $\Rightarrow$: 基本正则表达式为 $\circleddash$ 和 $\left\{ x \right\}(\forall x\in \Sigma)$，两者都可以被 FA 表示，再通过前面的方法将表达基本正则表达式的 FA 按照 $L$ 对应的正则表达式进行并、连接、Kleene Star 对应的方法进行连接，这样就可以构造出接受 $L$ 的 FA。
 
     $\Leftarrow$: 考虑 FA $M=(K, \Sigma, \Delta, s, F)$, $K=\{q_1, \cdots, n\}$, $s = q_1$, $F = \{q_n\}$。这里改造了 $F$，如必要增加一个末态使得所有原来的末态都e转移到这个末态，并把原来的末态从 $F$ 中删去。
@@ -338,11 +333,11 @@
 
     该式记为 (2)。
 
-    !!! Abstract "Theorem"
+    !!! abstract "Theorem"
         $R(i, j, k)$ 总是正则语言。
 
 
-    ??? general "Proof"
+    ??? proof "Proof"
         关于 $k$ 应用数学归纳。
         
         **Basis step**: $k=0$，由 (1) 可知 $R(i, j, 0)$ 是有限语言，自然正则。
@@ -363,9 +358,7 @@
 !!! tip "Remark"
     对每一对状态 $q_i\neq q, q_j\neq q$，在消去 $q$ 的时候要对 $q_i\to q_J$ 做如下更新：
 
-    <div style="text-align:center;">
-    	<img src="../../imgs/toc/2.4.png" alt="2.4" style="zoom:50%;" />
-    </div>
+    ![2.4](../imgs/toc/2.4.png){ width="435" loading=lazy }
 
 ## Languages that are and are not Regular
 
@@ -384,14 +377,14 @@ FA 状态有限，因此只能“记住”有限的东西。例如 Balanced pare
 
 证明不正则的一个充分条件（逆否，正则的必要条件）是泵定理(Pumping Theorem)：
 
-!!! Abstract "Pumping Theorem"
+!!! abstract "Pumping Theorem"
     对正则语言 $L$，$\exists\; n\geqslant 1\text{ s.t. } \forall w\in L, |w|\geqslant n$，$w$ 可以重写作 $w=xyz$，满足
     
     - $y\neq e$
     - $|xy|\leqslant n$
     - $\forall i\geqslant 0$, $xy^iz\in L$
 
-??? general "Proof"
+??? proof "Proof"
     设 $L$ 被有 $n$ 个不同状态的 DFA $M$ 接受，考虑 $\forall w\in L$, $|w|\geqslant n$
 
     考虑 $M$ 的前 $n$ 步计算：
@@ -433,7 +426,7 @@ FA 状态有限，因此只能“记住”有限的东西。例如 Balanced pare
     - $\{x: \; x\in L_1, x\notin L_2\}$, $L_1, L_2$ regular
     - 正则语言的子集
 
-??? general "Answer"
+??? answer "Answer"
     - True
     - True
     - False，考虑 $\{a^nb^n\;|\;n\geqslant 0\}$
@@ -484,7 +477,7 @@ FA 状态有限，因此只能“记住”有限的东西。例如 Balanced pare
 
 两种等价的关联：$x\sim_M y\Rightarrow x\approx_{L(M)}y$
 
-??? general "Proof"
+??? proof "Proof"
     $\forall x\in \Sigma^*$，设 $q(x)$ 为 $s$ 输入 $x$ 后到达的状态 ($(s, x)\vdash_M^*(q(x), e)$)。
 
     $\forall x, z\in \Sigma^*$ 有
@@ -527,7 +520,7 @@ $$
 - $\delta([x], a)$ 是函数
 - $L=L(M)$
 
-??? general "Proof"
+??? proof "Proof"
     
     - $L$ 正则 $\Rightarrow$ $L$ 被某个 DFA $M'$ 接受
     
@@ -548,10 +541,10 @@ $$
     $$
     
 
-!!! Abstract "The Myhill-Nerode theorem"
+!!! abstract "The Myhill-Nerode theorem"
     $L$ 正则 $\iff$ $\approx_L$ 等价类数量有限
 
-??? general "Proof"
+??? proof "Proof"
     $\Rightarrow$: 同理找出接受 $L$ 的 $M'$，用 $M'$ 的状态数限制
     
     $\Leftarrow$: 按前面的方法构造 DFA 即可
@@ -610,7 +603,7 @@ $Q\in 2^K$，则遍历 $Q$ 需要 $2^{|K|}$；$a\in\Sigma$，遍历 $a$ 需要 $
     - 判断字符串$w$是否在DFA中，需要$O(|w|)$
     - 判断字符串$w$是否在NFA中，需要$O(|K|^2|w|)$
 
-??? general "Proof"
+??? proof "Proof"
     - 略
     - 数学归纳可以证明长度为 $|R|$ 的正则表达式 $R$ 生成的等价 NFA 的状态不多于 $2|R|$ 个（基本的 2 状态；连接不加状态；并/Kleene Star 都只加 1 状态，但是本身也占 1 长度）。所以转移 $|\Delta|\leqslant 4|R|^2$
     - 尽管在计算 $R(i, j, k)$ 的闭包算法中，只计算了 $|K|^3$ 次的级数，但是生成的正则表达式长度在指数增长。关于 $k$ 的每一次迭代中，从证明正则语言和 FA 的统一中的 (3) 式可以看到关于 $k-1$ 的更新部分由三段拼接，则 worst case 长度可能乘 3，最后导致正则表达式长度达到 $3^{|K|}$

@@ -1,9 +1,7 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # LSTM & GRU
 
 !!! info "References"
-    [Understanding LSTM Networks](http://colah.github.io/posts/2015-08-Understanding-LSTMs/), 本篇中的图直接取自这篇博客
+    [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/), 本篇中的图直接取自这篇博客
 
 ## Notations
 
@@ -13,9 +11,8 @@
 
 $x_t$ 和 $h_t$ 已经是 RNN 中的基本概念了，回顾 RNN 的结构：
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/RNN-unrolled.png" alt="RNN-unrolled" style="zoom: 50%;background-color: white" />
-</div>
+![RNN-unrolled](../imgs/NNbasics/RNN-unrolled.png#only-light){ width="1353" loading=lazy }
+![RNN-unrolled-dark](../imgs/NNbasics/RNN-unrolled-dark.png#only-dark){ width="1353" loading=lazy }
 
 但是 RNN 存在 hidden state 难以捕捉长时序依赖的缺陷，因此 $h_t$ 被解释为短时记忆；LSTM 在 $h_t$ 的基础上引入 $c_t$ 作为长时记忆，使得网络能够同时捕捉长短时记忆。
 
@@ -34,9 +31,8 @@ $x_t$ 和 $h_t$ 已经是 RNN 中的基本概念了，回顾 RNN 的结构：
 
 为了进行“价值评估”，引入了一种门 (gate) 结构：
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-gate.png" alt="LSTM3-gate" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-gate](../imgs/NNbasics/LSTM3-gate.png#only-light){ width="99" loading=lazy }
+![LSTM3-gate-dark](../imgs/NNbasics/LSTM3-gate-dark.png#only-dark){ width="99" loading=lazy }
 
 $\sigma$ 常取 Sigmoid 激活函数，因此其输出倾向于 0 或 1，起到一个门控信号的作用（保持原信号或变为 0）。注意，在 LSTM 中采用了 $\sigma$ 和 tanh 两种激活函数，前者用于门控信号，后者用于数据信息。
 
@@ -50,9 +46,8 @@ LSTM 中有三大门控信号：
 
 首先通过长时记忆这一让 LSTM 区别于 RNN 的 memory 结构 (cell state)，介绍遗忘门和输入门的作用机制。
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-C-line.png" alt="LSTM3-C-line" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-C-line](../imgs/NNbasics/LSTM3-C-line.png#only-light){ width="913" loading=lazy }
+![LSTM3-C-line-dark](../imgs/NNbasics/LSTM3-C-line-dark.png#only-dark){ width="913" loading=lazy }
 
 可见从 $c_{t-1}$ 到 $c_t$，首先进行了一次门控乘法（遗忘门），然后进行了一次加法更新（来自输入门的更新信号）
 
@@ -64,9 +59,8 @@ LSTM 中有三大门控信号：
 
 无论遗忘门、输入门还是输出门，都是将 $h_{t-1}$ 和 $x_t$ 拼接输出一层线性层，然后再应用激活函数。
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-focus-f.png" alt="LSTM3-focus-f" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-focus-f](../imgs/NNbasics/LSTM3-focus-f.png#only-light){ width="913" loading=lazy }
+![LSTM3-focus-f-dark](../imgs/NNbasics/LSTM3-focus-f-dark.png#only-dark){ width="913" loading=lazy }
 
 遗忘门的输出 $f_t$ 是 $c_{t-1}$ 首先受到的控制，用几乎 0/1 的信号控制截断和保留。如果 $c_{t-1}$ 被保留，说明遗忘门认为之前的长时记忆仍有价值，反之则进行遗忘。
 
@@ -74,9 +68,8 @@ LSTM 中有三大门控信号：
 
 ### Input Gate
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-focus-i.png" alt="LSTM3-focus-i" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-focus-i](../imgs/NNbasics/LSTM3-focus-i.png#only-light){ width="913" loading=lazy }
+![LSTM3-focus-i-dark](../imgs/NNbasics/LSTM3-focus-i-dark.png#only-dark){ width="913" loading=lazy }
 
 将 $x_t$ 和 $h_{t-1}$ 拼接后过线性层、tanh 得到数据信息 $\tilde{c}_t$（注意，tanh 说明我们希望它是一个数据信息而不是一个门控信号），同时与遗忘门完全类似地得到输入门控信息 $i_t$，在 $i_t$ 的控制下 $\tilde{c}_t$ 被保留或截断，然后作为 $c_t$ 的更新。如果 $\tilde{c}_t$ 被保留，说明捕捉到了有价值的信息需要进入长时记忆，反之则说明当前输入不是关键词，可以跳过（例如一些带信息极少的语助词）。
 
@@ -86,15 +79,13 @@ LSTM 中有三大门控信号：
 
 回顾前面的过程，经过遗忘门对原先长时记忆 ($c_{t-1}$) 的过滤和输入门控制的短时信息 ($\tilde{c}_t$) 的更新，可以得到新的长时记忆 $c_t$:
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-focus-C.png" alt="LSTM3-focus-C" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-focus-C](../imgs/NNbasics/LSTM3-focus-C.png#only-light){ width="913" loading=lazy }
+![LSTM3-focus-C-dark](../imgs/NNbasics/LSTM3-focus-C-dark.png#only-dark){ width="913" loading=lazy }
 
 但长时记忆 cell state 并不直接作为输出，而且下一时刻的 $h_t$ 的值也需要确定，其处理就是将长时记忆经过 tanh 转化为数据信息，然后使用输出门控制输出：
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-focus-o.png" alt="LSTM3-focus-o" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-focus-o](../imgs/NNbasics/LSTM3-focus-o.png#only-light){ width="913" loading=lazy }
+![LSTM3-focus-o-dark](../imgs/NNbasics/LSTM3-focus-o-dark.png#only-dark){ width="913" loading=lazy }
 
 此时的输出就是 $h_t$，也可以再接一下 Softmax 用于得到分类结果 $y_t$ 等等。
 
@@ -102,15 +93,13 @@ LSTM 中有三大门控信号：
 
 将 RNN 也用这种风格的图表示，会是如下图所示：
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-SimpleRNN.png" alt="LSTM3-SimpleRNN" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-SimpleRNN](../imgs/NNbasics/LSTM3-SimpleRNN.png#only-light){ width="1121" loading=lazy }
+![LSTM3-SimpleRNN-dark](../imgs/NNbasics/LSTM3-SimpleRNN-dark.png#only-dark){ width="1121" loading=lazy }
 
 而 LSTM 的结构则是：
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-chain.png" alt="LSTM3-chain" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-chain](../imgs/NNbasics/LSTM3-chain.png#only-light){ width="1117" loading=lazy }
+![LSTM3-chain-dark](../imgs/NNbasics/LSTM3-chain-dark.png#only-dark){ width="1117" loading=lazy }
 
 由此可以观察到，关键的变化就是 cell state 长时记忆的存在，以及遗忘门、输入门、输出门的引入。
 
@@ -120,23 +109,20 @@ LSTM 中有三大门控信号：
 
 添加 "peephole connections", 即门控信号的生成能看到 cell state 的信息，如下图所示：
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-var-peepholes.png" alt="LSTM3-var-peepholes" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-var-peepholes](../imgs/NNbasics/LSTM3-var-peepholes.png#only-light){ width="913" loading=lazy }
+![LSTM3-var-peepholes-dark](../imgs/NNbasics/LSTM3-var-peepholes-dark.png#only-dark){ width="913" loading=lazy }
 
 还有一种简单的变体是将遗忘门和输入门合并为一个更新门，想法很简单，要么遗忘要么更新，给两个门控信号添加 $f_t + i_t = 1$ 的约束，如下图所示：
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-var-tied.png" alt="LSTM3-var-tied" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-var-tied](../imgs/NNbasics/LSTM3-var-tied.png#only-light){ width="913" loading=lazy }
+![LSTM3-var-tied-dark](../imgs/NNbasics/LSTM3-var-tied-dark.png#only-dark){ width="913" loading=lazy }
 
 ### GRU Structure
 
 GRU 是 LSTM 最流行的变体之一，省去了显式的长时记忆 cell state，让 hidden state 同时储存长时短时记忆。其结构如下：
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/LSTM3-var-GRU.png" alt="LSTM3-var-GRU" style="zoom: 50%;background-color: white" />
-</div>
+![LSTM3-var-GRU](../imgs/NNbasics/LSTM3-var-GRU.png#only-light){ width="913" loading=lazy }
+![LSTM3-var-GRU-dark](../imgs/NNbasics/LSTM3-var-GRU-dark.png#only-dark){ width="913" loading=lazy }
 
 最上面这条线还是用于让 GRU 具有长时记忆的能力，一次门控乘法、一次加法更新；而计算 $\tilde{h}_t$ 的过程（呈 U 形的线）则可以理解为提取短时记忆的过程，最后通过更新门 $z_t$ 控制长短时记忆的融合。
 

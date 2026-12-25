@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../../css/counter.css" />
-
 # An Introduction to Stochastic Differential Equations
 
 !!! info "Part of note of *An Introduction to Stochastic Differential Equations*, Lawrence C. Evans"
@@ -31,9 +29,7 @@ $$
 
 $\bm b: \mathbb{R}^n \to \mathbb{R}^n$ 为光滑向量场。将能够确定**轨迹 (trajectory)** $\bm x: [0, \infty)\to \mathbb{R}^n$。
 
-<div style="text-align:center;">
-    <img src="../../../imgs/Intro2SDE/trajectory.png" alt="trajectory" style="zoom:50%;" />
-</div>
+![trajectory](../../imgs/Intro2SDE/trajectory.png){ width="537" loading=lazy }
 
 然而实践中，由于**随机扰动 (random perturbations)** 的存在，往往不精准地位于轨迹上。考虑随机扰动之后，就可以得到
 
@@ -175,9 +171,7 @@ $$
         S(t) = S_0e^{\sigma W(t)+(\mu-\frac{\sigma^2}{2})t}
     $$
 
-    <div style="text-align:center;">
-        <img src="../../../imgs/Intro2SDE/stock_trajectory.png" alt="stock_trajectory" style="zoom:50%;" />
-    </div>
+    ![stock_trajectory](../../imgs/Intro2SDE/stock_trajectory.png){ width="360" loading=lazy }
 
 ## A Crash Course in Probability Theory
 
@@ -376,9 +370,7 @@ $$
     - 随机变量集合 $\{\bm X(t) \mid t\geqslant 0\}$ 被称为**随机过程 (stochastic process)**
     - 给定样本点 $\:\omega\in \Omega$, 映射 $t\to \bm X(\omega, t)$ 被称为**采样路径 (sample path)**
 
-<div style="text-align:center;">
-    <img src="../../../imgs/Intro2SDE/sample_paths.png" alt="sample_paths" style="zoom:70%;" />
-</div>
+![sample_paths](../../imgs/Intro2SDE/sample_paths.png){ width="467" loading=lazy }
 
 ### Expected Value, Variance
 
@@ -491,7 +483,7 @@ $$
     \mathbb{E}(\bm X)=\int_{\mathbb{R}^n}xf(x) dx ,\quad \mathrm{Var}(\bm X)=\int_{\mathbb{R}^n}\|x-\mathbb{E}(\bm X)\|^2f(x) dx
     $$
 
-??? general "Proof"
+??? proof "Proof"
     证明思路为，若 $g$ 是简单函数时成立，则根据近似，$g$ 是任意函数时都成立。（不太严格但是能意会即可）
 
     则令
@@ -575,7 +567,7 @@ $A$ 和 $B$ 相互独立，很容易可以得到 $A^c$ 和 $B$ 相互独立，$A
 
     则这些被称为拉德马赫函数系 (Rademacher functions)，我们可以证明它们是相互独立的。
 
-    ??? general "Proof"
+    ??? proof "Proof"
         只需要证明，对于 $\forall k\geqslant 2, 1\leqslant i_1<\cdots < i_k, \forall e_1, \cdots, e_k\in \{-1, 1\}$ 都有
 
         $$
@@ -619,10 +611,10 @@ $A$ 和 $B$ 相互独立，很容易可以得到 $A^c$ 和 $B$ 相互独立，$A
         f_{\bm X_1, \cdots, \bm X_m}(x_1, \cdots, x_m) = f_{\bm X_1}(x_1)\cdots f_{\bm X_m}(x_m)
     $$
 
-??? general "Proof"
+??? proof "Proof"
     当存在密度函数时，可以得到密度函数表示和分布函数表示的等价性。
 
-    ??? general "Proof"
+    ??? proof "Proof"
         $$
         \begin{aligned}
             F_{\bm X_1, \cdots, \bm X_m}(x_1, \cdots, x_m)
@@ -696,7 +688,7 @@ $A$ 和 $B$ 相互独立，很容易可以得到 $A^c$ 和 $B$ 相互独立，$A
     \mathrm{Var}(X_1+\cdots + X_m) = \mathrm{Var}(X_1) + \cdots + \mathrm{Var}(X_m)
     $$
 
-??? general "Proof"
+??? proof "Proof"
     **(1)** 为了方便，不严谨地假定每个 $X_i$ 都有界且存在密度函数，则
 
     $$
@@ -736,7 +728,7 @@ $A$ 和 $B$ 相互独立，很容易可以得到 $A^c$ 和 $B$ 相互独立，$A
     P(\left| \bm X \right|\geqslant \varepsilon) \leqslant \frac{\mathbb{E}(\left| \bm X \right|^p)}{\varepsilon^p},\quad \forall \varepsilon > 0
     $$
 
-??? general "Proof"
+??? proof "Proof"
     $$
         \mathbb{E}[\left| \bm X \right|^p]
         = \mathbb{E}[\underbrace{\left| \bm X \right|^p}_{\geqslant \varepsilon^p} \cdot \bm 1_{\left| \bm X \right|\geqslant \varepsilon} + \underbrace{\left| \bm X \right|^p \cdot \bm 1_{\left| \bm X \right|< \varepsilon}}_{\geqslant 0}]
@@ -771,7 +763,7 @@ $$
     P(A_n\; i.o.) = P(\limsup_{n\to\infty} A_n) = 0
     $$
 
-??? general "Proof"
+??? proof "Proof"
     $$
         P(\limsup_{n\to\infty} A_n)
         = P\left(\bigcap_{n=1}^{\infty} \bigcup_{k=n}^{\infty} A_k\right)
@@ -810,7 +802,7 @@ Borel-Cantelli 引理可以用于证明如下和依概率收敛有关的定理�
         P(\lim_{j\to\infty} X_{k_j} = X) = 1
     $$
 
-??? general "Proof"
+??? proof "Proof"
     每给定正整数 $j$，总能选到一个足够大的 $k_j$ 使得
 
     $$
@@ -849,7 +841,7 @@ Borel-Cantelli 引理可以用于证明如下和依概率收敛有关的定理�
     \phi_X(\lambda) = e^{i\mu\lambda - \frac{1}{2}\sigma^2\lambda^2}
     $$
 
-??? general "Proof"
+??? proof "Proof"
     首先有
 
     $$
@@ -879,7 +871,7 @@ Borel-Cantelli 引理可以用于证明如下和依概率收敛有关的定理�
 
     > 这里直接计算了重要积分 $\displaystyle \int_{-\infty}^{\infty} e^{-\frac{x^2}{2}}\mathrm{d}x = \sqrt{2\pi}$
     
-    ??? general "重要积分的计算"
+    ??? proof "重要积分的计算"
         $$
         \begin{aligned}
         \left(\int_{-\infty}^{+\infty}e^{-\frac{x^2}{2}}\mathrm dx\right)^2&=\int_{-\infty}^{+\infty}e^{-\frac{y^2}{2}}\mathrm dy\int_{-\infty}^{+\infty}e^{-\frac{x^2}{2}}\mathrm dx\\
@@ -918,7 +910,7 @@ Borel-Cantelli 引理可以用于证明如下和依概率收敛有关的定理�
     \phi_{\bm X}(\lambda) = \phi_{\bm Y}(\lambda), \forall \lambda \quad\Rightarrow\quad F_{\bm X}(x) = F_{\bm Y}(x), \forall X
     $$
 
-??? general "Proof"
+??? proof "Proof"
     **(1)**
 
     $$
@@ -992,7 +984,7 @@ Borel-Cantelli 引理可以用于证明如下和依概率收敛有关的定理�
     P\left(\lim_{n\to\infty} \frac{X_1 + \cdots + X_n}{n} = m\right) = 1
     $$
 
-??? general "Proof"
+??? proof "Proof"
     首先建立所需要的几个假设：
 
     1. 假设这些随机变量都是实值的，即 $X_i: \Omega\to \mathbb{R}$
@@ -1082,7 +1074,7 @@ Laplace, Demovire 曾对二项分布独立同分布随机变量的中心极限�
         = \frac{1}{\sqrt{2\pi}} \int_a^b e^{-\frac{x^2}{2}} \mathrm{d}x
     $$
 
-??? general "Outline of Proof"
+??? proof "Outline of Proof"
     简单地假设 $\mu=0, \sigma=1$，如果不是如此则可以先缩放。这样就会有特征函数
 
     $$
@@ -1200,9 +1192,7 @@ $\mathbb{E}(X\mid\mathcal{V})$ 可以用来代表 $\mathbb{E}(X\mid Y)$，容易
 - $\mathbb{E}(\mathbb{E}(X\mid\mathcal{V}))=\mathbb{E}(X)$
 - $\mathbb{E}(X)=\mathbb{E}(X\mid\{\emptyset, \Omega\})$, 
 
-<div style="text-align:center;">
-    <img src="../../../imgs/Intro2SDE/conditional_expectation_proj.png" alt="conditional_expectation_proj" style="zoom:30%;" />
-</div>
+![conditional_expectation_proj](../../imgs/Intro2SDE/conditional_expectation_proj.png){ width="272" loading=lazy }
 
 **从几何视角出发**，可以证明 $\mathbb{E}(X\mid\mathcal{V})$ 是 $X$ 在 $V:=L^2(\Omega, \mathcal{V})$ 这一线性空间中的**投影**就是 $\mathbb{E}(X\mid\mathcal{V})$，即
 

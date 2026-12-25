@@ -1,14 +1,12 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Elucidating the Design Space of Diffusion-Based Generative Models
 
-!!! info "References: [Elucidating the Design Space of Diffusion-Based Generative Models](http://arxiv.org/abs/2206.00364), NeurIPS 2022 Outstanding Paper"
+!!! info "References: [Elucidating the Design Space of Diffusion-Based Generative Models](https://arxiv.org/abs/2206.00364), NeurIPS 2022 Outstanding Paper"
 
 !!! warning "本页面还在建设中"
 
 ## Sampling
 
-在此直接给出 [EDM](http://arxiv.org/abs/2206.00364) 中统一的前向 ODE 公式，详细推导见 [SDE/ODE Formulation](DE-formula.md)
+在此直接给出 [EDM](https://arxiv.org/abs/2206.00364) 中统一的前向 ODE 公式，详细推导见 [SDE/ODE Formulation](DE-formula.md)
 
 $$
 \frac{\mathrm{d}x}{\mathrm{d}t}
@@ -72,7 +70,7 @@ $$
     \right)
     $$
 
-    ??? general "Proof"
+    ??? proof "Proof"
         定义代换 $x:=s(t)\hat{x}$，则有
 
         $$
@@ -115,7 +113,7 @@ $$
 \right]
 $$
 
-然而 [EDM](http://arxiv.org/abs/2206.00364) 采用的损失函数是基于加噪数据 $x+n$，对干净数据 $y$ 的直接预测，即
+然而 [EDM](https://arxiv.org/abs/2206.00364) 采用的损失函数是基于加噪数据 $x+n$，对干净数据 $y$ 的直接预测，即
 
 $$
     \mathcal{L}(D; \sigma)
@@ -127,7 +125,7 @@ $$
 
 > 依然可以将 $\sigma$ 理解为噪声尺度
 
-在 [EDM](http://arxiv.org/abs/2206.00364) 所定义的 score function $\nabla_x \log p_{\sigma \text{data}}\left(x\right)$ 下，可以证明该 score function 可以被 Denoiser $D$ 表示为：
+在 [EDM](https://arxiv.org/abs/2206.00364) 所定义的 score function $\nabla_x \log p_{\sigma \text{data}}\left(x\right)$ 下，可以证明该 score function 可以被 Denoiser $D$ 表示为：
 
 $$
 \nabla_x \log p_{\sigma \text{data}}\left(x\right) = \frac{D(x; \sigma) - x}{\sigma^2}
@@ -142,7 +140,7 @@ $$
 
 > There are various known good practices for training neural networks in a supervised fashion. For example, it is advisable to keep input and output signal magnitudes fixed to, e.g., unit variance, and to avoid large variation in gradient magnitudes on a per-sample basis.
 
-实践中，直接将 $D(x; \sigma)$ 建模为 $D_{\theta}(x; \sigma)$ 是不太好的，一般都会加 preconditioner，例如 [iDDPM](https://arxiv.org/abs/2102.09672), [DDIM](http://arxiv.org/abs/2010.02502), [SGM](http://arxiv.org/abs/2011.13456) 都采用了 $D_{\theta}(x;\sigma) = x - \sigma F_{\theta}(\cdot)$ 形式的 preconditioner。特别地，[EDM](http://arxiv.org/abs/2206.00364) 提出一种更统一的 preconditioner 形式：
+实践中，直接将 $D(x; \sigma)$ 建模为 $D_{\theta}(x; \sigma)$ 是不太好的，一般都会加 preconditioner，例如 [iDDPM](https://arxiv.org/abs/2102.09672), [DDIM](https://arxiv.org/abs/2010.02502), [SGM](https://arxiv.org/abs/2011.13456) 都采用了 $D_{\theta}(x;\sigma) = x - \sigma F_{\theta}(\cdot)$ 形式的 preconditioner。特别地，[EDM](https://arxiv.org/abs/2206.00364) 提出一种更统一的 preconditioner 形式：
 
 $$
 D_{\theta}(x; \sigma)
@@ -185,7 +183,7 @@ $$
 \right]
 $$
 
-$\lambda(\sigma)$ 用于确定不同 noise level 的训练样本的损失函数项应该占多大的权重，具有类似作用的还有应当从什么分布中采样 $\sigma$。不同的现有方法在这两方面 (noise distribution & loss weighting) 有不同的设计，而 [EDM](http://arxiv.org/abs/2206.00364) 也给出了自己的方案。
+$\lambda(\sigma)$ 用于确定不同 noise level 的训练样本的损失函数项应该占多大的权重，具有类似作用的还有应当从什么分布中采样 $\sigma$。不同的现有方法在这两方面 (noise distribution & loss weighting) 有不同的设计，而 [EDM](https://arxiv.org/abs/2206.00364) 也给出了自己的方案。
 
 !!! abstract "Summary for training: 2 design choices"
     - $\lambda(\sigma)$: loss weighting, 损失函数权重
@@ -193,12 +191,10 @@ $\lambda(\sigma)$ 用于确定不同 noise level 的训练样本的损失函数�
 
 ## Design Choices
 
-<figure style="text-align:center;">
-    <img src="../../imgs/diffusion/edm-main-table-light.png#only-light" alt="edm-main-table-light" style="zoom:40%;" />
-    <img src="../../imgs/diffusion/edm-main-table-dark.png#only-dark" alt="edm-main-table-dark" style="zoom:40%;" />
-    <figcaption><small>
-        Specific design choices employed by different model families in EDM unified framework.
-    </small></figcaption>
+<figure markdown="span">
+  ![edm-main-table-light](../imgs/diffusion/edm-main-table-light.webp#only-light){ width="900" loading=lazy }
+  ![edm-main-table-dark](../imgs/diffusion/edm-main-table-dark.webp#only-dark){ width="900" loading=lazy }
+  <figcaption><small>Specific design choices employed by different model families in EDM unified framework.</small></figcaption>
 </figure>
 
 !!! warning "TBD"

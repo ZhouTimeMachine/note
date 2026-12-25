@@ -1,9 +1,7 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Rectified Flow
 
 !!! info "References"
-    - [Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow](http://arxiv.org/abs/2209.03003), ICLR2023 Spotlight
+    - [Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow](https://arxiv.org/abs/2209.03003), ICLR2023 Spotlight
 
 !!! warning "该页面还在建设中"
 
@@ -37,7 +35,7 @@ $$
 > 从希望高质量地跨步去噪的角度来看，Rectified Flow 和 DDIM 都希望保证边缘分布不变的这一点达成了一致
 
 ??? tip "probability density function v.s. probability law"
-    [原论文](http://arxiv.org/abs/2209.03003)使用 **Law** 而不是**概率密度函数**进行描述，对于两者之间的区别，我截取了 [wikipedia Random variable 词条](https://en.wikipedia.org/wiki/Random_variable)中的一段：
+    [原论文](https://arxiv.org/abs/2209.03003)使用 **Law** 而不是**概率密度函数**进行描述，对于两者之间的区别，我截取了 [wikipedia Random variable 词条](https://en.wikipedia.org/wiki/Random_variable)中的一段：
 
     In measure-theoretic terms, we use the random variable $X$ to "push-forward" the measure $P$ on $\Omega$ to a measure $p_{X}$ on $\mathbb {R}$. The measure $p_{X}$ is called the "(probability) distribution of $X$" or the "law of $X$". The density $f_{X}=\mathrm{d}p_{X}/\mathrm{d}\mu$, the [Radon–Nikodym derivative](https://en.wikipedia.org/wiki/Radon%E2%80%93Nikodym_theorem#Radon%E2%80%93Nikodym_derivative) of $p_{X}$ with respect to some reference measure $\mu$ on $\mathbb {R}$ (often, this reference measure is the Lebesgue measure in the case of continuous random variables, or the counting measure in the case of discrete random variables).
 
@@ -92,7 +90,7 @@ $$
 
     > 原论文中是 $\mathrm{Law}(z_t) = \mathrm{Law}(x_t)$
 
-??? general "Proof"
+??? proof "Proof"
     将会使用测试函数法证明，首先简单介绍测试函数法。
 
     !!! abstract "测试函数法"
@@ -107,10 +105,10 @@ $$
 
         > 然而还存在一些细节，$\phi(x)$ 的选取空间？等号的具体含义（如严格相等/几乎处处相等/依概率相等之类）？参考 [Weak solution - Wikipedia](https://en.wikipedia.org/wiki/Weak_solution#A_concrete_example)，可以发现取了紧支撑的光滑（连续可微）的测试函数，这和 Rectified Flow 中的假设一致。由于暂时没有找到测试函数法比较严谨权威的介绍页面，也只能先理解到这一步为止了。
 
-    注意，在 [SGM](http://arxiv.org/abs/2011.13456) 中，边缘分布一致的证明是通过 Fokker-Planck 方程完成的，而实际上 Fokker-Planck 方程的推导也可以通过测试函数法完成（详见[测试函数法推导连续性方程和 Fokker-Planck 方程 - 科学空间](https://spaces.ac.cn/archives/9461)），因此在基本证明路径上其实是相似的。
+    注意，在 [SGM](https://arxiv.org/abs/2011.13456) 中，边缘分布一致的证明是通过 Fokker-Planck 方程完成的，而实际上 Fokker-Planck 方程的推导也可以通过测试函数法完成（详见[测试函数法推导连续性方程和 Fokker-Planck 方程 - 科学空间](https://spaces.ac.cn/archives/9461)），因此在基本证明路径上其实是相似的。
 
-    ??? general "测试函数法证明连续性方程 (continuity equation)"
-        连续性方程作为 F-P 方程的特例，对应 ODE 情形，正如 [SGM](http://arxiv.org/abs/2011.13456) 利用 F-P 方程证明边缘分布一致一样，其实 Rectified Flow 也可以通过连续性方程去证明（正如原论文中所做）。
+    ??? proof "测试函数法证明连续性方程 (continuity equation)"
+        连续性方程作为 F-P 方程的特例，对应 ODE 情形，正如 [SGM](https://arxiv.org/abs/2011.13456) 利用 F-P 方程证明边缘分布一致一样，其实 Rectified Flow 也可以通过连续性方程去证明（正如原论文中所做）。
         
         在这里将测试函数法简单应用于连续性方程的证明（来自[测试函数法推导连续性方程和 Fokker-Planck 方程 - 科学空间](https://spaces.ac.cn/archives/9461)），首先阐明 ODE:
         
@@ -170,7 +168,7 @@ $$
             - $\Omega$: 积分区域, $\partial\Omega$ 为其边界
             - $\hat{n}$: 边界的外向单位法向量，$\mathrm{d}S$ 为边界上的面积微元
 
-            ??? general "Proof"
+            ??? proof "Proof"
                 基于
 
                 $$

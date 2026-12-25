@@ -1,7 +1,10 @@
 .DS_Store
 .vscode
+.agents
+
 site/
 todo/
 cache/
 tools/
+cover/
 __pycache__/

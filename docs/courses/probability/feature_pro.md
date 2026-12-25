@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # 数据特征进阶
 
 !!! info "Part of note taken on ZJU *Probability Theory (H)*, 2021 Fall & Winter"
@@ -64,7 +62,7 @@ $$
 \varphi(t)=(pe^{it}+q)^n
 $$
 
-??? general "Proof"
+??? proof "Proof"
 
     $$
     \begin{aligned}
@@ -87,7 +85,7 @@ $$
 \varphi(t)=e^{\lambda(e^{it}-1)}
 $$
 
-??? general "Proof"
+??? proof "Proof"
     $$
     \begin{aligned}
     \varphi(t)&=\sum_{k=0}^\infty e^{itk}\frac{\lambda^k}{k!}e^{-\lambda}\\
@@ -104,7 +102,7 @@ $$
 \frac{e^{ibt}-e^{iat}}{i(b-a)t}
 $$
 
-??? general "Proof"
+??? proof "Proof"
     $$
     \begin{aligned}
     \varphi(t)&=\int_a^be^{itx}\frac{1}{b-a}\mathrm{d}x\\
@@ -120,7 +118,7 @@ $$
 \varphi(t)=e^{it\mu-\frac{\sigma^2t^2}{2}}
 $$
 
-??? general "Proof"
+??? proof "Proof"
     $$
     \begin{aligned}
     \varphi(t)&=\int_{-\infty}^{+\infty}e^{itx}

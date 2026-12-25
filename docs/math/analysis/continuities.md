@@ -1,10 +1,8 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Continuities
 
 根据 [Lipschitz continuity - Wikipedia](https://en.wikipedia.org/wiki/Lipschitz_continuity) 和 [Hölder condition - Wikipedia](https://en.wikipedia.org/wiki/H%C3%B6lder_condition)，在实轴的闭区间 $I=[a, b]$ 上，有如下的连续性包含关系：
 
-- [continuiously differentiable](#continuiously-differentiable) $\subset$ [Lipschitz continuous](#lipschitz-continuous) $\subset$ [$\alpha$-Hölder continuous](#alpha-holder-continuous) $\subset$ [uniformly continuous](#uniformly-continuous) $=$ **continuous**
+- [continuously differentiable](#continuously-differentiable) $\subset$ [Lipschitz continuous](#lipschitz-continuous) $\subset$ [$\alpha$-Hölder continuous](#alpha-holder-continuous) $\subset$ [uniformly continuous](#uniformly-continuous) $=$ **continuous**
 
 > 这里要求 $0 < \alpha \leqslant 1$
 
@@ -12,11 +10,11 @@
 
 - [Lipschitz continuous](#lipschitz-continuous) $\subset$ [absolutely continuous](#absolutely-continuous) $\subset$ [uniformly continuous](#uniformly-continuous)
 
-## Continuiously Differentiable
+## Continuously Differentiable
 
-**连续可微 (continuiously differentiable)** 指 $f$ 的导数 $f'$ **存在**且**连续**。
+**连续可微 (continuously differentiable)** 指 $f$ 的导数 $f'$ **存在**且**连续**。
 
-!!! general "continuiously differentiable $\Rightarrow$ Lipschitz continuous"
+!!! general "continuously differentiable $\Rightarrow$ Lipschitz continuous"
     $f'$ 在闭区间 $I$ 上连续，可以得到其在 $I$ 上有界，那么对于 $x, y\in I$ 有
 
     $$
@@ -105,7 +103,7 @@ $$
 
     第一个定理的证明较为复杂，涉及到 Vitali 覆盖定理（参见 [Vitali Covering Lemma - Wikipedia](https://en.wikipedia.org/wiki/Vitali_covering_lemma#Vitali's_covering_theorem_for_the_Lebesgue_measure) 中关于 Lebesgue 测度下的 Vitali 覆盖定理）与一些实分析的技术，感兴趣的读者可以查阅周性伟、孙文昌编著的《实变函数》第三版 5.1 节。
     
-    ??? general "第二个定理的证明"
+    ??? proof "第二个定理的证明"
         单增实值函数显然是有限变差的，两个单增实值函数的差也是有限变差的，因此反推显然，只证明正推的过程。
 
         设 $f$ 是有界变差的，当 $a \leqslant x_1 < x_2 \leqslant b$ 时，由于

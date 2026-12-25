@@ -1,0 +1,7 @@
+# Core MkDocs dependencies pinned to match local `note` conda environment
+mkdocs==1.6.1
+mkdocs-material==9.6.9
+mkdocs-heti-plugin==0.1.6
+pymdown-extensions==10.14.3
+jieba==0.42.1
+setuptools>=82

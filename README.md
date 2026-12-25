@@ -2,7 +2,7 @@
 
 Notebook made with material for mkdocs, mainly completed during the undergraduate period.
 
-[Online Documantation](https://ZhouTimeMachine.github.io/note)
+[Online Documentation](https://ZhouTimeMachine.github.io/note)
 
 ## Acknowledgement
 

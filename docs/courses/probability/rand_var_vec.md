@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # 随机变量与随机向量
 
 !!! info "Part of note taken on ZJU *Probability Theory (H)*, 2021 Fall & Winter"
@@ -309,7 +307,7 @@ $$
 !!! question "例题"
     口袋中有 2 个白球 3 个黑球，连取两次，每次任取一球。设 $\xi$ 为第一次得白球数，$\eta$ 为第二次得白球数。对 **(1) 有放回**，**(2) 无放回**两种情况，分别求 $(\xi, \eta)$ 的联合分布。
 
-??? general "Answer"
+??? answer "Answer"
     **(1)**
 
     $$
@@ -498,7 +496,7 @@ $$
 
 可以这么推导：
 
-??? general "Proof"
+??? proof "Proof"
     $$
     F(x,y)=P(\xi \leq x, \eta \leq y)=\sum_{x_{i} \leqslant x} \sum_{y_{j} \leqslant y} P\left(\xi=x_{i}, \eta=y_{j}\right)
     $$
@@ -579,7 +577,7 @@ $$
         p(x, y)=p_{\xi}(x) p_{\eta}(y)
     $$
 
-??? general "Proof"
+??? proof "Proof"
     $\forall x, y$,
 
     $$

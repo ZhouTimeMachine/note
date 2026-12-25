@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # 正态分布
 
 !!! info "Part of note taken on ZJU *Probability Theory (H)*, 2021 Fall & Winter"
@@ -9,7 +7,7 @@
 !!! question "Lemma"
     考虑重要积分 $\displaystyle \int_{-\infty}^{+\infty}e^{-\frac{x^2}{2}}\mathrm dx$ 的值
 
-??? general "Answer"
+??? answer "Answer"
     $$
     \begin{aligned}
     \left(\int_{-\infty}^{+\infty}e^{-\frac{x^2}{2}}\mathrm dx\right)^2&=\int_{-\infty}^{+\infty}e^{-\frac{y^2}{2}}\mathrm dy\int_{-\infty}^{+\infty}e^{-\frac{x^2}{2}}\mathrm dx\\
@@ -26,7 +24,7 @@
 !!! question "规范性证明"
     证明一元正态分布密度函数 $\displaystyle p(x)=\frac{1}{\sqrt{2\pi}\sigma}\exp\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\}$ 的规范性。
 
-??? general "Proof"
+??? proof "Proof"
     $$
     \begin{aligned}
     \int_{-\infty}^{+\infty}p(x)\mathrm dx
@@ -43,7 +41,7 @@
 
 考虑 $(X,Y)\sim N(a,\sigma_1,b,\sigma_2;r)$，求 $p_{X}(x)$, $p_{Y}(y)$
 
-??? general "Answer"
+??? answer "Answer"
 
     在二元正态分布的密度函数
 
@@ -112,7 +110,7 @@
 
     求 $(U, V)$ 的分布密度
 
-??? general "Answer"
+??? answer "Answer"
     $A$ 可逆，则
 
     $$
@@ -192,7 +190,7 @@
 
 当然，如果直接使用上一节中的配方结果，就不需要下面这么麻烦地化简了。因为上一节中没有给出配方过程，因此在这里稍微写得详细一点。
 
-??? general "Answer"
+??? answer "Answer"
     $$
     \begin{aligned}
     &p_{X|Y}(x|y)=\frac{p(x,y)}{p_Y(y)}\\
@@ -225,7 +223,7 @@
         \rho=0
     $$
 
-??? general "Proof"
+??? proof "Proof"
 
     由于
 
@@ -277,7 +275,7 @@
 !!! question "一元正态分布的期望与方差"
     考虑 $\xi\sim N(\mu, \sigma^2)$，试求 $E\xi$, $Var\xi$
 
-??? general "Answer"
+??? answer "Answer"
 
     $\xi$ 的密度函数为
 
@@ -334,7 +332,7 @@
 !!! question "二元正态分布的协方差、Pearson 相关系数"
     $(\xi, \eta)\sim N\left(a, b, \sigma_{1}^{2}, \sigma_{2}^{2}, r\right)$, 求 $Cov(\xi, \eta)$ 和 $r_{\xi, \eta}$.
 
-??? general "Answer"
+??? answer "Answer"
     $$
     \begin{aligned}
     Cov(\xi, \eta)

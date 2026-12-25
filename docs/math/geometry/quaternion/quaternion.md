@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../../css/counter.css" />
-
 # 四元数
 
 !!! info "notes of https://github.com/Krasjet/quaternion, chapter 3"
@@ -367,7 +365,7 @@ $$
 !!! abstract "旋转四元数二倍角"
     如果 $q=[\cos\theta, \mathbf{u}\sin\theta]$，其中 $\|\mathbf{u}\|=1$，那么有 $q^2=[\cos 2\theta, \mathbf{u}\sin 2\theta]$。
 
-??? general "Proof"
+??? proof "Proof"
     $$
     \begin{aligned}
         q^2 
@@ -403,7 +401,7 @@ $$
 
 > 关键在于，Grassmann 积由点乘和叉乘构成，垂直会让点乘为 0，平行会让叉乘为 0
 
-??? general "Proof"
+??? proof "Proof"
     简记 $p=[\cos\frac{\theta}{2}, \mathbf{u}\sin\frac{\theta}{2}]=[\alpha, \beta\mathbf{u}]$
 
     - 对于 $pv_{\perp}=v_{\perp}p^*$，我们有
@@ -463,7 +461,7 @@ $$
 qvq^* = [0, \mathbf{v}\cos\theta + \mathbf{u}((\mathbf{u}\cdot \mathbf{v})(1-\cos\theta)) + (\mathbf{u}\times \mathbf{v})\sin\theta]
 $$
 
-??? general "Proof"
+??? proof "Proof"
     $$
     \begin{aligned}
         qvq^* 
@@ -588,7 +586,7 @@ $$
 
 也就是说，旋转四元数 $q=[\cos\theta, \mathbf{u}\sin\theta]$ 可以表示为 $e^{u\theta}$。类似欧拉公式，使用级数展开可以证明这个公式。
 
-??? general "Proof"
+??? proof "Proof"
     注意到 $e^x$, $\sin x$, $\cos x$ 的泰勒展开式为
 
     $$
@@ -690,7 +688,7 @@ $$
 |\sin\theta| = \|\mathbf{u}_1\sin\theta_1\cos\theta_2 + \mathbf{u}_2\sin\theta_2\cos\theta_1 + (\mathbf{u}_2\times \mathbf{u}_1)\sin\theta_2\sin\theta_1\|
 $$
 
-??? general "Proof"
+??? proof "Proof"
     由于 $\mathbf{u}_2\times \mathbf{u}_1$ 与 $\mathbf{u}_1$、$\mathbf{u}_2$ 都正交，设 $\mathbf{u}_1$ 和 $\mathbf{u}_2$ 之间的夹角为 $\varphi$，有
 
     $$
@@ -756,10 +754,10 @@ $$
 
 如下图所示，左图为 $q$ 代表的旋转，中图为 $-q$ 代表的旋转，两者其实是一样的。
 
-<div style="display: flex; justify-content: space-between;">
-    <img src="../../../imgs/quaternion/quaternion-double-cover-a.svg" alt="quaternion-double-cover-a" style="width: 33%;">
-    <img src="../../../imgs/quaternion/quaternion-double-cover-b.svg" alt="quaternion-double-cover-b" style="width: 33%;">
-    <img src="../../../imgs/quaternion/quaternion-double-cover-c.svg" alt="quaternion-double-cover-c" style="width: 30%;">
+<div style="display: flex; justify-content: space-between;" markdown="span">
+    ![quaternion-double-cover-a](../../imgs/quaternion/quaternion-double-cover-a.svg){ style="width: 33%;" loading=lazy }
+    ![quaternion-double-cover-b](../../imgs/quaternion/quaternion-double-cover-b.svg){ style="width: 33%;" loading=lazy }
+    ![quaternion-double-cover-c](../../imgs/quaternion/quaternion-double-cover-c.svg){ style="width: 30%;" loading=lazy }
 </div>
 
 所以，事实上单位四元数（旋转四元数）到 3D 旋转构成了一个 **2 对 1 满射同态** (2-1 surjective homomorphism)，也就是说单位四元数**双倍覆盖** (double cover) 了 3D 旋转。

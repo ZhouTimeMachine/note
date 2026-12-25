@@ -1,29 +1,68 @@
-name: ci 
+name: ci
+
 on:
   push:
     branches:
-      - master 
+      - master
       - main
+  workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          python-version: 3.x
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
-      - run: sudo apt-get update
-      - run: sudo apt-get install texlive-xetex
-      - uses: actions/cache@v3
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Compute TikZ diagrams hash
+        id: tikz-hash
+        run: echo "hash=$(python hooks/tikzautomata.py --cache-hash)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache TikZ rendered SVGs
+        uses: actions/cache@v4
         with:
-          key: mkdocs-material-${{ env.cache_id }}
-          path: .cache
+          key: tikz-svg-${{ steps.tikz-hash.outputs.hash }}
+          path: cache
           restore-keys: |
-            mkdocs-material-
-      - run: pip install mkdocs-material
-      - run: pip install mkdocs-heti-plugin
-      - run: mkdir cache
-      - run: mkdocs gh-deploy --force
+            tikz-svg-
+
+      - name: Check if TeX compilation is needed
+        id: check-tikz
+        run: |
+          mkdir -p cache
+          if python hooks/tikzautomata.py --check-cache; then
+            echo "needs_tex=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_tex=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install TeX Live (only on TikZ cache miss)
+        if: steps.check-tikz.outputs.needs_tex == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex \
+            texlive-latex-recommended \
+            texlive-fonts-recommended \
+            texlive-pictures \
+            texlive-latex-extra \
+            dvisvgm \
+            ghostscript
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build and deploy to GitHub Pages
+        run: mkdocs gh-deploy --force --strict

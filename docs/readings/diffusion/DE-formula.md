@@ -1,14 +1,12 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # SDE/ODE Formulation
 
 !!! info "References"
-    - [Elucidating the Design Space of Diffusion-Based Generative Models](http://arxiv.org/abs/2206.00364), NeurIPS 2022 Outstanding Paper
-    - [Score-Based Generative Modeling through Stochastic Differential Equations](http://arxiv.org/abs/2011.13456), ICLR 2021 Oral
+    - [Elucidating the Design Space of Diffusion-Based Generative Models](https://arxiv.org/abs/2206.00364), NeurIPS 2022 Outstanding Paper
+    - [Score-Based Generative Modeling through Stochastic Differential Equations](https://arxiv.org/abs/2011.13456), ICLR 2021 Oral
 
 ## SDE/ODE Formulation in SGM
 
-[Score-Based Generative Modeling through Stochastic Differential Equations](http://arxiv.org/abs/2011.13456) (SGM) 给出了如下用于描述前向扩散过程的 SDE 公式：
+[Score-Based Generative Modeling through Stochastic Differential Equations](https://arxiv.org/abs/2011.13456) (SGM) 给出了如下用于描述前向扩散过程的 SDE 公式：
 
 $$
 \mathrm{d}x = f(x, t) \mathrm{d}t + g(t) \mathrm{d}w_t
@@ -45,7 +43,7 @@ $$
     \mathrm{d}x = -\frac{1}{2} \beta(t)x \mathrm{d}t + \sqrt{\beta(t)} \mathrm{d}w
     $$
 
-    > [Score-Based Generative Modeling through Stochastic Differential Equations](http://arxiv.org/abs/2011.13456) 中对应的原文：
+    > [Score-Based Generative Modeling through Stochastic Differential Equations](https://arxiv.org/abs/2011.13456) 中对应的原文：
     > 
     > Interestingly, the SDE of Eq. (9) always gives a process with **exploding variance** when $t\to \infty$, whilst the SDE of Eq. (11) yields a process with a **fixed variance** of one when the initial distribution has unit variance (proof in Appendix B).
     > 
@@ -199,7 +197,7 @@ $$
 
 这个式子很形象地展示了从原始数据分布和加噪数据分布之间的关系。
 
-??? general "Proof"
+??? proof "Proof"
     注意到有
 
     $$
@@ -265,16 +263,16 @@ $$
 
     我们就可以把 $p(z)$ 记为 $p_X * p_Y$。
 
-从 Markov 的 DDPM 到 non-Markov 的 DDIM，需要保持的就是加噪边缘分布 $p_t(x)$ 的一致性，这样就可以做到跨步去噪。[SGM](http://arxiv.org/abs/2011.13456) 就在加噪边缘分布恒定的条件下，利用 Fokker-Planck 方程导出了和原始 SDE 保持加噪边缘分布一致性的概率流 ODE：
+从 Markov 的 DDPM 到 non-Markov 的 DDIM，需要保持的就是加噪边缘分布 $p_t(x)$ 的一致性，这样就可以做到跨步去噪。[SGM](https://arxiv.org/abs/2011.13456) 就在加噪边缘分布恒定的条件下，利用 Fokker-Planck 方程导出了和原始 SDE 保持加噪边缘分布一致性的概率流 ODE：
 
 $$
 \frac{\mathrm{d}x}{\mathrm{d}t} = f(t)x - \frac{1}{2}g^2(t) \nabla_x \log p_t(x)
 $$
 
-??? general "根据 F-P 方程导出概率流 ODE"
-    来自[生成扩散模型漫谈（六）：一般框架之ODE篇 - 科学空间](https://spaces.ac.cn/archives/9228)，苏剑林的该文给出的推导和 [SGM](http://arxiv.org/abs/2011.13456) 的附录 D.1 是一致的，且更容易理解。
+??? proof "根据 F-P 方程导出概率流 ODE"
+    来自[生成扩散模型漫谈（六）：一般框架之ODE篇 - 科学空间](https://spaces.ac.cn/archives/9228)，苏剑林的该文给出的推导和 [SGM](https://arxiv.org/abs/2011.13456) 的附录 D.1 是一致的，且更容易理解。
     
-    > 在 [SGM](http://arxiv.org/abs/2011.13456) 的附录 D.1 中，作者表示该推导是 [Interacting particle solutions of fokker-planck equations through gradient-log-density estimation](https://arxiv.org/pdf/2006.00702) 中 idea 的简化版。
+    > 在 [SGM](https://arxiv.org/abs/2011.13456) 的附录 D.1 中，作者表示该推导是 [Interacting particle solutions of fokker-planck equations through gradient-log-density estimation](https://arxiv.org/pdf/2006.00702) 中 idea 的简化版。
     
     首先需要引入 Fokker-Planck 方程：
     
@@ -284,7 +282,7 @@ $$
 
     为了方便，我们将记 $f(x, t)=f_t(x)$, $g(t)=g_t$，这样就可以在下标的层次关注变量 $t$，在自变量的层次关注变量 $x$。
 
-    ??? general "Proof of F-P equation"
+    ??? proof "Proof of F-P equation"
         首先我们的目标是 $p_t(x)$，为了使用期望这一强大工具，需要将其转化为期望形式——利用 Dirac delta function:
         
         $$
@@ -433,7 +431,7 @@ $$
 
     令 $\tilde{g}_t\equiv 0$ 时，该前向 SDE 就退化为 ODE，且保持边缘分布 $p_t(x)$ 不变，因此得证
 
-    > $\tilde{g}_t = g_t$ 时，就是原始的前向 SDE。在 [DDIM](http://arxiv.org/abs/2010.02502) 中，作者令 $\tilde{g}_t=\eta g_t$，$\eta=0$ 时为 DDIM，$\eta=1$ 时为 DDPM。
+    > $\tilde{g}_t = g_t$ 时，就是原始的前向 SDE。在 [DDIM](https://arxiv.org/abs/2010.02502) 中，作者令 $\tilde{g}_t=\eta g_t$，$\eta=0$ 时为 DDIM，$\eta=1$ 时为 DDPM。
     >
     > $\tilde{g}_t = 0$ 时，F-P 方程退化，又称为连续性方程 (continuity equation)
 
@@ -447,7 +445,7 @@ $$
 f(t) = \frac{\dot{s}(t)}{s(t)},\quad g(t) = s(t) \sqrt{2\dot{\sigma}(t)\sigma(t)}
 $$
 
-??? general "Proof"
+??? proof "Proof"
     对于 $f(t)$，根据 $s(t) = \exp\left(\int_0^t f(\xi) \mathrm{d}\xi \right)$ 有
 
     $$
@@ -464,7 +462,7 @@ $$
     \;\Rightarrow\; g(t) = s(t) \sqrt{2\dot{\sigma}(t)\sigma(t)}
     $$
 
-由此我们可以把 [SGM](http://arxiv.org/abs/2011.13456) 所得到的概率流 ODE 重写为
+由此我们可以把 [SGM](https://arxiv.org/abs/2011.13456) 所得到的概率流 ODE 重写为
 
 $$
 \frac{\mathrm{d}x}{\mathrm{d}t}
@@ -487,11 +485,11 @@ $$
 = \frac{\dot{s}(t)}{s(t)} x - s^2(t)\dot{\sigma}(t)\sigma(t) \nabla_x \log p_{\sigma \text{data}}\left(\frac{x}{s(t)}\right)
 $$
 
-特别地，如果就令前向过程有 $s(t)=1$，那么就有 [EDM](http://arxiv.org/abs/2206.00364) 中的加噪 ODE 形式：
+特别地，如果就令前向过程有 $s(t)=1$，那么就有 [EDM](https://arxiv.org/abs/2206.00364) 中的加噪 ODE 形式：
 
 $$
 \frac{\mathrm{d}x}{\mathrm{d}t}
 = -\dot{\sigma}(t)\sigma(t) \nabla_x \log p_{\sigma \text{data}}\left( x \right)
 $$
 
-$\nabla_x \log p_{\sigma \text{data}}\left( x \right)$ 也就成为 [EDM](http://arxiv.org/abs/2206.00364) 中建模的 score function。
+$\nabla_x \log p_{\sigma \text{data}}\left( x \right)$ 也就成为 [EDM](https://arxiv.org/abs/2206.00364) 中建模的 score function。

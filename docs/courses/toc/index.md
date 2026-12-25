@@ -1,8 +1,6 @@
-<link rel="stylesheet" href="../../css/counter.css" />
-
 # Theory of Computation Review
 
-!!! info "Note taken on ZJU *Introductiion to Theoretical Computer Science*, 2022 Fall & Winter"
+!!! info "Note taken on ZJU *Introduction to Theoretical Computer Science*, 2022 Fall & Winter"
 
 ## Contents
 

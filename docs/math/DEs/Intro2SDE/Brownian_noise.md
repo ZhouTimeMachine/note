@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../../css/counter.css" />
-
 # Brownian Motion and "White Noise"
 
 !!! info "Part of note of *An Introduction to Stochastic Differential Equations*, Lawrence C. Evans"
@@ -288,7 +286,7 @@ $$
     \end{aligned}
     $$
 
-??? general "Proof"
+??? proof "Proof"
     记 $X_i:= W(t_1), Y_i:=X_i-X_{i-1}, i=1, \cdots, n$，并定义
 
     $$
@@ -323,7 +321,7 @@ $$
 
 > $t \wedge s := \min\{t, s\}$
 
-??? general "Proof"
+??? proof "Proof"
     由于 $W(t)\sim N(0, t)$，第一行显然。对于第二行，不妨令 $t\geqslant s$（反之对称），则
 
     $$
@@ -346,7 +344,7 @@ $$
 
 > 注意 $\delta_0(x)$ 是 Dirac delta function
 
-??? general "Informal Proof"
+??? proof "Informal Proof"
     设 $\:h>0$, 对于给定的 $t>0$，设
 
     $$
@@ -367,9 +365,7 @@ $$
 
     分类讨论，容易得到 $\phi_h(s)$ 的图像如下图所示。
 
-    <div style="text-align:center;">
-        <img src="../../../imgs/Intro2SDE/hw1.gif" alt="hw1" style="zoom:50%;" />
-    </div>
+    ![hw1](../../imgs/Intro2SDE/hw1.gif){ width="400" loading=lazy }
 
     可以注意到，$\phi_h(s)$ 满足 $\phi_h\geqslant 0$，且
 
@@ -503,20 +499,16 @@ $$
 
 对于单个 Haar function，原书上给了这张图：
 
-<div style="text-align:center;">
-    <img src="../../../imgs/Intro2SDE/graph-of-a-haar-function.jpg" alt="graph-of-a-haar-function" style="zoom:50%;" />
-</div>
+![graph-of-a-haar-function](../../imgs/Intro2SDE/graph-of-a-haar-function.jpg){ width="339" loading=lazy }
 
 为了更加形象地展示 Haar functions，下图展示了前 8 个 Haar functions $h_k(t)$ 和后面将会提及的 $s_k(t)$ 的图像：
 
-<div style="text-align:center;">
-    <img src="../../../imgs/Intro2SDE/first-eight-Haar-functions-and-their-integrals.png" alt="first-eight-Haar-functions-and-their-integrals" style="zoom:50%;" />
-</div>
+![first-eight-Haar-functions-and-their-integrals](../../imgs/Intro2SDE/first-eight-Haar-functions-and-their-integrals.png){ width="589" loading=lazy }
 
 !!! abstract "Haar functions 的规范正交性 (Lemma 1)"
     Haar functions $\{h_k(\cdot)\}_{k=0}^{\infty}$ 构成了 $L^2(0, 1)$ 上的一组完全的 (complete) 规范正交基。
 
-??? general "Proof"
+??? proof "Proof"
     首先，显然有
 
     $$
@@ -569,7 +561,7 @@ $$
     \sum_{k=0}^{\infty} s_k(s)s_k(t) = s \wedge t
     $$
 
-??? general "Proof"
+??? proof "Proof"
     定义
 
     $$
@@ -581,9 +573,7 @@ $$
 
     考虑 $\:0\leqslant s \leqslant t \leqslant 1$, 理解 $\phi_s$ 和 $\phi_t$ 的图像如下图所示：
 
-    <div style="text-align:center;">
-        <img src="../../../imgs/Intro2SDE/3.3_lemma2_phi.png" alt="3.3_lemma2_phi" style="zoom:50%;" />
-    </div>
+    ![3.3_lemma2_phi](../../imgs/Intro2SDE/3.3_lemma2_phi.png){ width="198" loading=lazy }
 
     因此，考虑 $0\leqslant s, t\leqslant 1$，有
 
@@ -632,7 +622,7 @@ $$
     \sum_{k=0}^{\infty} a_ks_k(t)
     $$
 
-??? general "Proof"
+??? proof "Proof"
 
     从前面的 $h_k$ 和 $s_k$ 示例的图像中，我们可以看出对于所有正整数 $k\in [2^n, 2^{n+1})$，$s_k$ 的支撑集都是不相交的，因此这系列 $k$ 决定的 $a_ks_k(t)$ 中至多只有一项非零。给定这样 $k$ 的范围，$|s_k(t)|$ 的最大值前面已经给出，而对于 $a_k$ 我们有
 
@@ -665,7 +655,7 @@ $$
 
 由于 $k$ 足够大时，$\sqrt{\ln k}\leqslant Ck^{1/4}$，因此 $\{A_k\}_{k=0}^{\infty}$ almost surely 满足 Lemma 3 的条件。
 
-??? general "Proof"
+??? proof "Proof"
     首先对于给定的 $x>0$，对于 $P(|A_k|>x)$ 进行一个比较松的放缩：
 
     $$
@@ -711,7 +701,7 @@ $$
     1. $W(\cdot)$ 是 $t\in [0, 1]$ 上的布朗运动
     2. 对于 a.e. $\omega$，采样路径 $t\mapsto W(t, \omega)$ 是连续的 
 
-??? general "Proof"
+??? proof "Proof"
     对于级数的一致收敛性，结合 Lemma 3 和 Lemma 4 就可以得到证明，而且采样路径的连续性也成为了其导出结论。
     
     > 对于采样路径的连续性，将在下一节 ([Sample Path Properties](#sample-path-properties)) 中详细阐述。
@@ -829,7 +819,7 @@ $$
         g(x, t | y) = \frac{1}{(2\pi t)^{n/2}}e^{-\frac{1}{2t}|x-y|^2}
     $$
 
-??? general "Proof"
+??? proof "Proof"
     对于每个点 $(x_1, \cdots, x_n)\in \mathbb{R}^n$，考虑 $\bm W(t)$ 的密度函数
 
     $$

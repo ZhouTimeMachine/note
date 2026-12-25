@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # 概率极限定理
 
 !!! info "Part of note taken on ZJU *Probability Theory (H)*, 2021 Fall & Winter"
@@ -224,7 +222,7 @@ $$
     X_n\stackrel{d}{\longrightarrow}X
     $$
 
-??? general "Proof"
+??? proof "Proof"
     $\forall x\in \mathbf{R},\varepsilon >0,$
 
     $$
@@ -263,7 +261,7 @@ $$
 
 !!! info "依概率收敛 $\Rightarrow$ 依分布收敛"
 
-??? general "Counterexample"
+??? example "Counterexample"
 
     设 $Y$ 为非退化对称随机变量，则显然有
 
@@ -361,7 +359,7 @@ X_n=\frac{1}{\sigma\sqrt{n}}\sum_{k=1}^n(\xi_k-\mu)
 \stackrel{d}{\longrightarrow}N(0,1)
 $$
 
-??? general "Proof"
+??? proof "Proof"
     只需证
 
     $$

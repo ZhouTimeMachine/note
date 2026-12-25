@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../../css/counter.css" />
-
 # 基础：复数和旋转
 
 !!! info "notes of https://github.com/Krasjet/quaternion, chapter 1 & 2"
@@ -93,7 +91,7 @@ $$
 \end{aligned}
 $$
 
-这是否十分熟悉？利用欧拉公式 $e_{i\theta} = cos \theta + i \sin \theta$，可以很容易地导出复数的极坐标形式：
+这是否十分熟悉？利用欧拉公式 $e^{i\theta} = \cos \theta + i \sin \theta$，可以很容易地导出复数的极坐标形式：
 
 $$
 z_1 = \|z_1\|\begin{bmatrix}
@@ -195,9 +193,7 @@ $$
 - 旋转轴由其在 3D 空间中的方向向量 $\mathbf{u}=(u_x, u_y, u_z)^{\top}\in \mathbb{R}^3$ 确定
 - 旋转角 $\theta$ 为一个实数，取正时的方向默认由右手定则确定
 
-<div style="text-align:center;">
-    <img src="../../../imgs/quaternion/basics-axis-angle-rotation.svg" alt="basics-axis-angle-rotation" style="width: 40%;">
-</div>
+![basics-axis-angle-rotation](../../imgs/quaternion/basics-axis-angle-rotation.svg){ style="width: 40%;" loading=lazy }
 
 看似变量一共为 4 个实数，实际上由于方向向量满足约束 $\|\mathbf{u}\|=\sqrt{u_x^2 + u_y^2 + u_z^2}=1$，实际自由度为 3。
 
@@ -215,9 +211,7 @@ $$
 
 其中 $\mathbf{v}_{\perp}$ 正交于 $\mathbf{u}$，$\mathbf{v}_{\parallel}$ 平行于 $\mathbf{u}$，如下图所示，可以看出 $\mathbf{v}_{\parallel}$ 就是 $\mathbf{v}$ 在旋转轴 $\mathbf{u}$ 上的正交投影。
 
-<div style="text-align:center;">
-    <img src="../../../imgs/quaternion/basics-orthogonal-decomposition.svg" alt="basics-orthogonal-decomposition" style="width: 50%;">
-</div>
+![basics-orthogonal-decomposition](../../imgs/quaternion/basics-orthogonal-decomposition.svg){ style="width: 50%;" loading=lazy }
 
 这样，我们可以通过 $\mathbf{v}' = \mathbf{v}_{\parallel}' + \mathbf{v}_{\perp}'$ 计算旋转后得到的向量 $\mathbf{v}'$，由于平行分量不会被旋转，即 $\mathbf{v}_{\parallel}'=\mathbf{v}_{\parallel}$，所以实际上只需要进行如下步骤：
 
@@ -258,9 +252,7 @@ $$
 1. $\|\mathbf{w}\| = \| \mathbf{u}\|\cdot \| \mathbf{v_{\perp}}\| \sin\frac{\pi}{2}= \| \mathbf{v_{\perp}}\|$，$\mathbf{w}$ 和 $\mathbf{v}_{\perp}$ 实际上位于同一个圆周上
 2. 叉积的方向由 $\mathbf{u}$ 到 $\mathbf{v}_{\perp}$ 的右手定则确定，我们一开始规定正旋转角方向由以 $\mathbf{u}$ 为轴的右手定则确定，容易得知以这种方式确定的 x-y 平面上的旋转角仍遵循 x 方向到 y 方向 $\frac{\pi}{2}$ 以内的旋转为正旋转角（即逆时针旋转）
 
-<div style="text-align:center;">
-    <img src="../../../imgs/quaternion/basics-perp-rotation.svg" alt="basics-perp-rotation" style="width: 70%;">
-</div>
+![basics-perp-rotation](../../imgs/quaternion/basics-perp-rotation.svg){ style="width: 70%;" loading=lazy }
 
 所以，将 x 轴视为实轴，y 轴视为虚轴，$\mathbf{v}_{\perp}$ 可以表示为 $\|\mathbf{v}_{\perp}\|$，$\mathbf{w}$ 可以表示为 $\|\mathbf{v}_{\perp}\|i$，然后我们有
 

@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="../../../../css/counter.css" />
-
 # Introduction
 
 !!! info "Part of note of *Partial Differential Equations*, Lawrence C. Evans"

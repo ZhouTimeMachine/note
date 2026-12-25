@@ -4,7 +4,7 @@
 
 ## Contents
 
-- Introductiion to Theoretical Computer Science, *2022 Fall & Winter*
+- Introduction to Theoretical Computer Science, *2022 Fall & Winter*
     - [Index of TOC](toc/index.md)
 - Advanced Data Structure and Algorithm, *2022 Spring & Summer*
     - [Review](ads-final-review.md)

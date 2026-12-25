@@ -1,6 +1,6 @@
 # Physics Review
 
-!!! info "Note taken on ZJU ZJU *Physics Ⅰ (H)*, 2021 Spring & Summer and *Physics Ⅱ (H)*, 2021 Fall & Winter"
+!!! info "Note taken on ZJU *Physics Ⅰ (H)*, 2021 Spring & Summer and *Physics Ⅱ (H)*, 2021 Fall & Winter"
 
 !!! warning "本页面还在建设中"
 

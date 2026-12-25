@@ -1,10 +1,7 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Normalization
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/normalizations.png" alt="normalizations" style="zoom: 100%;" />
-</div>
+![normalizations](../imgs/NNbasics/normalizations.png#only-light){ width="800" loading=lazy }
+![normalizations](../imgs/NNbasics/normalizations-dark.png#only-dark){ width="800" loading=lazy }
 
 ## Batch Normalization
 
@@ -32,7 +29,7 @@ $$
 
 于是，使用了 Batch Normalization 之后，只是把某一层的直接输出 $z^{(i)}$ 替换为 $\tilde{z}^{(i)}$，然后再应用激活函数后得到 $a^{(i)}$，再输入下一层。
 
-!!! tips "Remark"
+!!! tip "Remark"
     - 有趣的是，每一层的偏置项 (bias) 和 $\beta$ 是重复的，所以可以去掉偏置项。
     - 先 BN 还是先应用激活函数是一个问题，吴恩达认为经常先 BN 再使用激活函数。
 
@@ -109,9 +106,8 @@ Layer Normalization 和 Batch Normalization 的关键区别在于 $\mu$ 和 $\si
 
 可以从下图简单看到计算维度的差别：
 
-<div style="text-align:center;">
-    <img src="../../imgs/NNbasics/bn_vs_ln.png" alt="bn_vs_ln" style="zoom: 100%;" />
-</div>
+![bn_vs_ln](../imgs/NNbasics/bn_vs_ln.png#only-light){ width="420" loading=lazy }
+![bn_vs_ln](../imgs/NNbasics/bn_vs_ln-dark.png#only-dark){ width="420" loading=lazy }
 
 !!! tip "因此，LayerNorm 在实现上比 BatchNorm 更简单，BatchNorm 会考虑全局均值/方差估计的问题，而 LayerNorm 则始终在样本内部计算均值和方差。"
 
@@ -295,6 +291,6 @@ class DiTBlock(nn.Module):
         return x
 ```
 
-!!! note "Remark"
+!!! tip "Remark"
     - AdaLN 称为 Adaptive LN，是因为 $\gamma$ 和 $\beta$ 从直接的可学习参数变成了从条件嵌入回归生成的参数，注意到代码中 LayerNorm 的 `elementwise_affine=False`，即是不包括 $\gamma$ 和 $\beta$ 的
     - DiT 对 AdaLN 进行了[零初始化](https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/models.py#L208-L210)，论文中称为 AdaLN-Zero，即把最后一层线性层的权重和偏置都初始化为零，这样一开始网络的行为就和没有 AdaLN 一样，避免一开始训练不稳定的问题

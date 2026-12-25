@@ -1,9 +1,7 @@
-<link rel="stylesheet" href="../../../css/counter.css" />
-
 # Guidance
 
 !!! info "References"
-    [Understanding Diffusion Models: A Unified Perspective](http://arxiv.org/abs/2208.11970)
+    [Understanding Diffusion Models: A Unified Perspective](https://arxiv.org/abs/2208.11970)
 
 我们前面都在讨论对 $p(x)$ 的建模，但仅仅基于此的生成是无条件的、不可控的。为了实现可控的条件生成，我们需要对 $p(x\mid y)$ 进行建模。条件引导 (Conditional Guidance) 提供了条件 $y$ 嵌入 $x$ 生成的方式，牺牲生成多样性、控制样本向条件靠拢。
 
@@ -101,14 +99,12 @@ $$
 
 ### History Guidance for Video Generation
 
-> [History-Guided Video Diffusion](http://arxiv.org/abs/2502.06764), ICML2025
+> [History-Guided Video Diffusion](https://arxiv.org/abs/2502.06764), ICML2025
 
-<figure style="text-align:center;">
-    <img src="../../imgs/diffusion/history-guidance-light.png#only-light" alt="history-guidance-light" style="zoom:100%;" />
-    <img src="../../imgs/diffusion/history-guidance-dark.png#only-dark" alt="history-guidance-dark" style="zoom:100%;" />
-    <figcaption><small>
-        Sampling with Diffusion Forcing Transformer (DFoT) and History Guidance.
-    </small></figcaption>
+<figure markdown="span">
+  ![history-guidance-light](../imgs/diffusion/history-guidance-light.webp#only-light){ loading=lazy }
+  ![history-guidance-dark](../imgs/diffusion/history-guidance-dark.webp#only-dark){ loading=lazy }
+  <figcaption><small>Sampling with Diffusion Forcing Transformer (DFoT) and History Guidance.</small></figcaption>
 </figure>
 
 > A DFoT can be used to estimate scores conditioned on differently masked histories using noise as masking. This includes clean (full history), fully masked (unconditional), subset masked (shorter history), or partially masked (low-frequency history). These scores can be composed when sampling to obtain a family of History Guidance methods.
